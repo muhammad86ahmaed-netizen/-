@@ -1,0 +1,2226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>عضلتي برو — إصدار الكاليستنكس الشبابي</title>
+  <!-- خطوط عربية عصرية: القاهرة وتجوّل -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Tajawal:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <!-- مكتبة تيلويند للتصميم المتجاوب -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            arabic: ['Cairo', 'Tajawal', 'sans-serif'],
+          },
+          colors: {
+            accent: 'var(--accent-color)',
+            accentSoft: 'var(--accent-soft)',
+            secondaryNeon: '#00F5D4',
+            hotCoral: '#FF5E3A',
+            royalPurple: '#9D4EDD',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --accent-color: #CCFF00;
+      --accent-soft: rgba(204, 255, 0, 0.16);
+      --accent-glow: rgba(204, 255, 0, 0.45);
+      --bg-main: #080B12;
+      --bg-card: #111624;
+      --bg-elevated: #192136;
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --border-subtle: rgba(51, 65, 85, 0.7);
+    }
+    html.light-theme {
+      --bg-main: #F1F5F9;
+      --bg-card: #FFFFFF;
+      --bg-elevated: #E2E8F0;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --border-subtle: rgba(203, 213, 225, 0.9);
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background-color: #030508;
+      color: var(--text-main);
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+    .app-bg { background-color: var(--bg-main); color: var(--text-main); }
+    .card-bg { background-color: var(--bg-card); border-color: var(--border-subtle); }
+    .elevated-bg { background-color: var(--bg-elevated); }
+    .muted-text { color: var(--text-muted); }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* مناطق العضلات التفاعلية */
+    .muscle-zone {
+      fill: #1E293B;
+      stroke: #475569;
+      stroke-width: 1.2;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+    }
+    html.light-theme .muscle-zone {
+      fill: #CBD5E1;
+      stroke: #94A3B8;
+    }
+    .muscle-zone:hover {
+      opacity: 0.85;
+    }
+    .muscle-zone.active-primary {
+      fill: var(--accent-color);
+      stroke: #FFFFFF;
+      filter: drop-shadow(0 0 8px var(--accent-glow));
+    }
+
+    /* حركة التوضيح بين وضعية البداية (أ) والنهاية (ب) */
+    @keyframes posePulseA {
+      0%, 45% { opacity: 1; }
+      55%, 95% { opacity: 0.3; }
+      100% { opacity: 1; }
+    }
+    @keyframes posePulseB {
+      0%, 45% { opacity: 0.3; }
+      55%, 95% { opacity: 1; }
+      100% { opacity: 0.3; }
+    }
+    .auto-pose-a { animation: posePulseA 2.8s infinite ease-in-out; }
+    .auto-pose-b { animation: posePulseB 2.8s infinite ease-in-out; }
+
+    .glass-bar {
+      background: rgba(17, 22, 36, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    html.light-theme .glass-bar {
+      background: rgba(255, 255, 255, 0.94);
+    }
+
+    .bottom-sheet-enter {
+      animation: slideUp 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(100%); opacity: 0.5; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex justify-center items-start bg-black">
+
+  <!-- حاوية تطبيق الموبايل -->
+  <div id="app-shell" class="w-full max-w-[450px] min-h-screen app-bg relative flex flex-col shadow-[0_0_60px_rgba(0,0,0,0.95)] border-x border-slate-800/60">
+
+    <!-- ========================================================= -->
+    <!-- الترويسة العلوية الشبابية + اسم الطالب                    -->
+    <!-- ========================================================= -->
+    <header class="sticky top-0 z-30 glass-bar border-b border-slate-800/70 px-3.5 py-2.5 space-y-2">
+      <!-- شريط توقيع الطالب البارز في الأعلى -->
+      <div class="flex items-center justify-between bg-gradient-to-l from-accent/20 via-royalPurple/15 to-secondaryNeon/15 border border-accent/40 rounded-xl px-3 py-1">
+        <span class="text-[11px] font-black text-accent flex items-center gap-1.5">
+          <span>🎓</span>
+          <span>تم العمل من قبل الطالب حسن محمد احمد</span>
+        </span>
+        <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-black/40 text-secondaryNeon">إصدار الشباب</span>
+      </div>
+
+      <!-- صف الشعار والمستوى وسلسلة الالتزام -->
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <div class="w-10 h-10 rounded-2xl bg-accent text-slate-950 flex items-center justify-center shadow-lg font-black text-xl">
+            ⚡
+          </div>
+          <div>
+            <h1 class="text-base font-black leading-none">عضلتي برو</h1>
+            <p id="header-user-greeting" class="text-[11px] font-extrabold text-secondaryNeon mt-1">أهلاً يا بطل • مستوى وحش الكاليستنكس</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <div class="flex items-center gap-1 bg-hotCoral/15 border border-hotCoral/40 px-2.5 py-1.5 rounded-2xl">
+            <span class="text-xs">🔥</span>
+            <span id="header-streak" class="text-[11px] font-black text-hotCoral">5 أيام</span>
+          </div>
+          <button onclick="switchTab('settings')" class="w-9 h-9 rounded-2xl card-bg border flex items-center justify-center text-sm hover:opacity-80 transition" title="الإعدادات والأوسمة">
+            ⚙️
+          </button>
+        </div>
+      </div>
+
+      <!-- شريط نقاط الخبرة والتقدم -->
+      <div class="flex items-center gap-2.5 elevated-bg px-2.5 py-1.5 rounded-xl border border-slate-700/40">
+        <span id="header-xp-text" class="text-[11px] font-black text-accent shrink-0">350 نقطة خبرة</span>
+        <div class="flex-1 h-1.5 bg-slate-800 rounded-full overflow-hidden">
+          <div id="header-xp-bar" class="h-full bg-gradient-to-l from-accent via-secondaryNeon to-royalPurple transition-all duration-500 rounded-full" style="width: 50%"></div>
+        </div>
+        <span id="header-level-text" class="text-[10px] font-extrabold muted-text shrink-0">المستوى 4</span>
+      </div>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- منطقة المحتوى القابلة للتمرير                             -->
+    <!-- ========================================================= -->
+    <main id="main-content" class="flex-1 overflow-y-auto pb-28 px-3.5 pt-3 space-y-4">
+
+      <!-- ======================================================= -->
+      <!-- التبويب 1: خريطة العضلات + التحدي السريع + شرب الماء      -->
+      <!-- ======================================================= -->
+      <section id="tab-muscles" class="space-y-3.5">
+
+        <!-- بطاقة تحدي اليوم السريع -->
+        <div class="rounded-3xl p-3.5 bg-gradient-to-l from-royalPurple/25 via-slate-900/60 to-slate-900/40 card-bg border border-royalPurple/50 shadow-lg">
+          <div class="flex items-center justify-between gap-2">
+            <div class="space-y-0.5">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-royalPurple text-white">تحدي اليوم السريع ⚡</span>
+                <span class="text-[10px] font-black text-accent bg-accentSoft px-2 py-0.5 rounded-full">+50 نقطة خبرة</span>
+              </div>
+              <h3 class="text-sm font-black pt-1">30 ثانية بلانك + 10 ضغط ماسي</h3>
+              <p class="text-[11px] muted-text">أنجز التحدي السريع الآن وارفع مستواك فوراً!</p>
+            </div>
+            <div class="shrink-0 flex flex-col items-center gap-1">
+              <button id="challenge-btn" onclick="handleDailyChallenge()" class="px-3.5 py-2.5 rounded-2xl bg-accent text-slate-950 font-black text-xs shadow-md hover:brightness-110 transition active:scale-95">
+                ابدأ 30 ثانية ▶
+              </button>
+              <span id="challenge-timer-text" class="text-[11px] font-black text-secondaryNeon hidden">00:30</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- بطاقة متتبع شرب الماء اليومي -->
+        <div class="card-bg rounded-3xl p-3.5 border shadow-md space-y-2">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="text-lg">💧</span>
+              <div>
+                <h3 class="text-xs font-black">متتبع شرب الماء اليومي</h3>
+                <p id="water-subtitle" class="text-[11px] muted-text">الهدف اليومي: 8 أكواب (2 لتر)</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button onclick="changeWater(-1)" class="w-8 h-8 rounded-xl elevated-bg font-black text-sm hover:opacity-80 transition">−</button>
+              <span id="water-count-badge" class="text-xs font-black px-2.5 py-1 rounded-xl bg-secondaryNeon/20 text-secondaryNeon">4 / 8</span>
+              <button onclick="changeWater(1)" class="w-8 h-8 rounded-xl bg-secondaryNeon text-slate-950 font-black text-sm hover:brightness-110 transition">+</button>
+            </div>
+          </div>
+          <div class="w-full h-2 elevated-bg rounded-full overflow-hidden">
+            <div id="water-progress-bar" class="h-full bg-secondaryNeon transition-all duration-300 rounded-full" style="width: 50%"></div>
+          </div>
+        </div>
+
+        <!-- بطاقة مجسم العضلات التفاعلي -->
+        <div class="card-bg rounded-3xl p-3.5 border shadow-xl space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex elevated-bg p-1 rounded-2xl flex-1">
+              <button id="btn-view-front" onclick="setBodyView('front')" class="flex-1 py-1.5 text-xs font-black rounded-xl bg-accent text-slate-950 transition">
+                الواجهة الأمامية
+              </button>
+              <button id="btn-view-back" onclick="setBodyView('back')" class="flex-1 py-1.5 text-xs font-black rounded-xl muted-text transition">
+                الواجهة الخلفية
+              </button>
+            </div>
+            <button onclick="selectMuscle('all')" class="px-3 py-2 rounded-2xl elevated-bg text-xs font-black border border-slate-700/40 transition active:scale-95">
+              الكل (<span id="total-ex-badge">44</span>)
+            </button>
+          </div>
+
+          <!-- تبديل الذكاء العضلي: أساسي فقط مقابل أساسي + مساعد -->
+          <div class="flex items-center justify-between elevated-bg px-3 py-2 rounded-2xl">
+            <span class="text-xs font-bold">نطاق الاستهداف:</span>
+            <div class="flex gap-1.5">
+              <button id="mode-primary" onclick="setTargetMode('primary')" class="px-2.5 py-1 rounded-xl text-[11px] font-black bg-accent text-slate-950 transition">
+                🎯 أساسي فقط
+              </button>
+              <button id="mode-both" onclick="setTargetMode('both')" class="px-2.5 py-1 rounded-xl text-[11px] font-black card-bg muted-text transition">
+                🔥 أساسي + مساعد
+              </button>
+            </div>
+          </div>
+
+          <!-- منطقة المجسم التشريحي -->
+          <div class="relative flex flex-col items-center justify-center rounded-2xl py-3 border border-slate-700/40 bg-slate-950/60 overflow-hidden">
+            <div class="absolute top-2.5 right-3 flex flex-col gap-1 text-[10px] font-bold z-10 text-white">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-accent"></span>
+                <span>عضلة أساسية</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-secondaryNeon"></span>
+                <span>عضلة مساعدة</span>
+              </div>
+            </div>
+
+            <div class="absolute top-2.5 left-3 z-10">
+              <span id="selected-muscle-badge" class="text-[11px] font-black px-2.5 py-1 rounded-xl bg-accent text-slate-950 shadow">
+                جميع العضلات
+              </span>
+            </div>
+
+            <!-- المجسم الأمامي -->
+            <svg id="svg-body-front" class="w-56 h-72 select-none" viewBox="0 0 220 315" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="110" cy="25" r="15" fill="#1E293B" stroke="#475569" stroke-width="1.2"/>
+              <path d="M101 40 L119 40 L122 51 L98 51 Z" fill="#1E293B" stroke="#475569" stroke-width="1"/>
+              <!-- الكتف -->
+              <path data-muscle="shoulders" onclick="selectMuscle('shoulders')" class="muscle-zone" d="M74 53 C61 55 54 67 56 81 L71 77 L77 57 Z"/>
+              <path data-muscle="shoulders" onclick="selectMuscle('shoulders')" class="muscle-zone" d="M146 53 C159 55 166 67 164 81 L149 77 L143 57 Z"/>
+              <!-- الصدر -->
+              <path data-muscle="chest" onclick="selectMuscle('chest')" class="muscle-zone" d="M76 56 L108 58 L108 89 C94 91 79 86 74 77 Z"/>
+              <path data-muscle="chest" onclick="selectMuscle('chest')" class="muscle-zone" d="M144 56 L112 58 L112 89 C126 91 141 86 146 77 Z"/>
+              <!-- البايسبس -->
+              <path data-muscle="biceps" onclick="selectMuscle('biceps')" class="muscle-zone" d="M56 83 L71 80 L68 114 L52 111 Z"/>
+              <path data-muscle="biceps" onclick="selectMuscle('biceps')" class="muscle-zone" d="M164 83 L149 80 L152 114 L168 111 Z"/>
+              <!-- الساعد -->
+              <path data-muscle="forearms" onclick="selectMuscle('forearms')" class="muscle-zone" d="M51 114 L67 116 L60 152 L45 148 Z"/>
+              <path data-muscle="forearms" onclick="selectMuscle('forearms')" class="muscle-zone" d="M169 114 L153 116 L160 152 L175 148 Z"/>
+              <!-- البطن والجذع -->
+              <path data-muscle="abs" onclick="selectMuscle('abs')" class="muscle-zone" d="M78 86 L142 86 L139 144 L124 148 L96 148 L81 144 Z"/>
+              <line x1="110" y1="91" x2="110" y2="147" stroke="#080B12" stroke-width="1.5" pointer-events="none"/>
+              <line x1="94" y1="109" x2="126" y2="109" stroke="#080B12" stroke-width="1.3" pointer-events="none"/>
+              <line x1="94" y1="127" x2="126" y2="127" stroke="#080B12" stroke-width="1.3" pointer-events="none"/>
+              <!-- الفخذ الأمامي -->
+              <path data-muscle="quads" onclick="selectMuscle('quads')" class="muscle-zone" d="M78 147 L108 156 L105 218 L76 214 C73 190 74 166 78 147 Z"/>
+              <path data-muscle="quads" onclick="selectMuscle('quads')" class="muscle-zone" d="M142 147 L112 156 L115 218 L144 214 C147 190 146 166 142 147 Z"/>
+              <!-- السمانة -->
+              <path data-muscle="calves" onclick="selectMuscle('calves')" class="muscle-zone" d="M77 226 L94 226 L90 285 L79 285 Z"/>
+              <path data-muscle="calves" onclick="selectMuscle('calves')" class="muscle-zone" d="M143 226 L126 226 L130 285 L141 285 Z"/>
+            </svg>
+
+            <!-- المجسم الخلفي -->
+            <svg id="svg-body-back" class="w-56 h-72 select-none hidden" viewBox="0 0 220 315" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="110" cy="25" r="15" fill="#1E293B" stroke="#475569" stroke-width="1.2"/>
+              <!-- الكتف -->
+              <path data-muscle="shoulders" onclick="selectMuscle('shoulders')" class="muscle-zone" d="M72 52 C60 55 54 67 57 81 L71 77 L79 55 Z"/>
+              <path data-muscle="shoulders" onclick="selectMuscle('shoulders')" class="muscle-zone" d="M148 52 C160 55 166 67 163 81 L149 77 L141 55 Z"/>
+              <!-- الظهر -->
+              <path data-muscle="back" onclick="selectMuscle('back')" class="muscle-zone" d="M84 47 L110 41 L136 47 L146 78 L136 126 L110 134 L84 126 L74 78 Z"/>
+              <!-- الترايسبس -->
+              <path data-muscle="triceps" onclick="selectMuscle('triceps')" class="muscle-zone" d="M56 83 L71 80 L68 116 L52 113 Z"/>
+              <path data-muscle="triceps" onclick="selectMuscle('triceps')" class="muscle-zone" d="M164 83 L149 80 L152 116 L168 113 Z"/>
+              <!-- الساعد -->
+              <path data-muscle="forearms" onclick="selectMuscle('forearms')" class="muscle-zone" d="M51 116 L66 118 L59 152 L45 148 Z"/>
+              <path data-muscle="forearms" onclick="selectMuscle('forearms')" class="muscle-zone" d="M169 116 L154 118 L161 152 L175 148 Z"/>
+              <!-- الأرداف -->
+              <path data-muscle="glutes" onclick="selectMuscle('glutes')" class="muscle-zone" d="M81 134 L109 137 L109 172 C95 174 80 168 78 155 Z"/>
+              <path data-muscle="glutes" onclick="selectMuscle('glutes')" class="muscle-zone" d="M139 134 L111 137 L111 172 C125 174 140 168 142 155 Z"/>
+              <!-- الفخذ الخلفي -->
+              <path data-muscle="hamstrings" onclick="selectMuscle('hamstrings')" class="muscle-zone" d="M79 170 L106 174 L103 222 L78 218 Z"/>
+              <path data-muscle="hamstrings" onclick="selectMuscle('hamstrings')" class="muscle-zone" d="M141 170 L114 174 L117 222 L142 218 Z"/>
+              <!-- السمانة -->
+              <path data-muscle="calves" onclick="selectMuscle('calves')" class="muscle-zone" d="M78 227 L98 227 L93 285 L80 285 Z"/>
+              <path data-muscle="calves" onclick="selectMuscle('calves')" class="muscle-zone" d="M142 227 L122 227 L127 285 L140 285 Z"/>
+            </svg>
+
+            <p class="text-[11px] text-slate-300 mt-1">اضغط على أي عضلة في المجسم لعرض تمارينها فوراً</p>
+          </div>
+
+          <!-- أزرار الاختيار السريع للعضلات -->
+          <div id="muscle-pills-container" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1"></div>
+        </div>
+
+        <!-- ملاحظة المدرب الذكي -->
+        <div class="card-bg border border-accent/50 rounded-2xl p-3.5 flex items-start gap-3">
+          <div class="w-8 h-8 rounded-xl bg-accentSoft text-accent flex items-center justify-center shrink-0 mt-0.5 font-black text-sm">
+            💡
+          </div>
+          <div>
+            <h4 class="text-xs font-black text-accent">ملاحظة المدرب الذكي</h4>
+            <p id="coach-note-text" class="text-xs muted-text leading-relaxed mt-0.5">
+              اختر أي عضلة من المجسم أعلاه لعرض التمارين التي تستهدفها كعضلة أساسية أو مساعدة بدقة تشريحية.
+            </p>
+          </div>
+        </div>
+
+        <!-- قائمة التمارين المطابقة للعضلة -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 id="muscle-results-heading" class="text-sm font-black">جميع التمارين المتاحة</h3>
+            <span id="muscle-results-count" class="text-xs font-black text-accent bg-accentSoft px-2.5 py-0.5 rounded-full">44 تمرين</span>
+          </div>
+          <div id="muscle-exercises-list" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- ======================================================= -->
+      <!-- التبويب 2: مكتبة الـ 44 تمريناً + إضافة تمرين مخصص       -->
+      <!-- ======================================================= -->
+      <section id="tab-library" class="hidden space-y-3.5">
+        <div class="card-bg rounded-3xl p-3.5 border space-y-3">
+          <div class="flex gap-2">
+            <div class="relative flex-1">
+              <input id="library-search" type="text" oninput="renderLibrary()" placeholder="ابحث باسم التمرين أو العضلة..."
+                class="w-full elevated-bg text-xs font-bold rounded-2xl py-3 pr-9 pl-3 border border-slate-700/50 focus:outline-none focus:border-accent transition" />
+              <span class="absolute right-3 top-3 text-xs">🔍</span>
+            </div>
+            <button onclick="openCustomExerciseModal()" class="shrink-0 px-3 py-2.5 rounded-2xl bg-accent text-slate-950 font-black text-xs shadow hover:brightness-110 transition active:scale-95">
+              + تمرين جديد
+            </button>
+          </div>
+
+          <!-- تصنيفات المكتبة -->
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+            <button onclick="setLibraryCategory('all')" data-cat="all" class="cat-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-black bg-accent text-slate-950 transition">الكل</button>
+            <button onclick="setLibraryCategory('pushups')" data-cat="pushups" class="cat-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-extrabold elevated-bg muted-text transition">تمارين الضغط (10)</button>
+            <button onclick="setLibraryCategory('pullups')" data-cat="pullups" class="cat-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-extrabold elevated-bg muted-text transition">تمارين العقلة (9)</button>
+            <button onclick="setLibraryCategory('dips')" data-cat="dips" class="cat-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-extrabold elevated-bg muted-text transition">تمارين المتوازي (4)</button>
+            <button onclick="setLibraryCategory('abs')" data-cat="abs" class="cat-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-extrabold elevated-bg muted-text transition">تمارين البطن (10)</button>
+            <button onclick="setLibraryCategory('legs')" data-cat="legs" class="cat-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-extrabold elevated-bg muted-text transition">تمارين الأرجل (11)</button>
+            <button onclick="setLibraryCategory('custom')" data-cat="custom" class="cat-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-extrabold elevated-bg muted-text transition">تماريني الخاصة</button>
+          </div>
+        </div>
+
+        <div id="library-exercises-list" class="space-y-3"></div>
+      </section>
+
+      <!-- ======================================================= -->
+      <!-- التبويب 3: منشئ الجداول المخصصة + التدريب الحي          -->
+      <!-- ======================================================= -->
+      <section id="tab-schedule" class="hidden space-y-4">
+        <!-- التبديل بين إدارة الجدول والتدريب الحي -->
+        <div class="flex elevated-bg p-1 rounded-2xl border border-slate-700/40">
+          <button id="subtab-builder-btn" onclick="setScheduleMode('builder')" class="flex-1 py-2 text-xs font-black rounded-xl bg-accent text-slate-950 transition">
+            📋 منشئ الجداول المخصصة
+          </button>
+          <button id="subtab-live-btn" onclick="setScheduleMode('live')" class="flex-1 py-2 text-xs font-black rounded-xl muted-text transition">
+            ⚡ وضع التدريب الحي
+          </button>
+        </div>
+
+        <!-- الوضع الفرعي أ: منشئ الجداول المخصصة والمولد الذكي -->
+        <div id="schedule-builder-view" class="space-y-4">
+          <!-- المولد الذكي السريع -->
+          <div class="card-bg rounded-3xl p-4 border space-y-3 shadow-lg">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="text-[10px] font-black text-accent">توليد بضغطة زر</span>
+                <h2 class="text-sm font-black">المولد الذكي للجداول التدريبية</h2>
+              </div>
+              <span class="text-xl">🧠</span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-1.5">
+              <button onclick="setSmartSplit('fullbody')" data-split="fullbody" class="split-btn py-2 px-1 rounded-xl text-[11px] font-black bg-secondaryNeon text-slate-950">جسم كامل</button>
+              <button onclick="setSmartSplit('upperlower')" data-split="upperlower" class="split-btn py-2 px-1 rounded-xl text-[11px] font-extrabold elevated-bg muted-text">علوي / سفلي</button>
+              <button onclick="setSmartSplit('ppl')" data-split="ppl" class="split-btn py-2 px-1 rounded-xl text-[11px] font-extrabold elevated-bg muted-text">دفع / سحب / أرجل</button>
+            </div>
+
+            <div class="grid grid-cols-3 gap-1.5">
+              <button onclick="setSmartLevel('beginner')" data-lvl="beginner" class="lvl-btn py-1.5 rounded-xl text-xs font-extrabold elevated-bg muted-text">مبتدئ</button>
+              <button onclick="setSmartLevel('intermediate')" data-lvl="intermediate" class="lvl-btn py-1.5 rounded-xl text-xs font-black bg-accent text-slate-950">متوسط</button>
+              <button onclick="setSmartLevel('advanced')" data-lvl="advanced" class="lvl-btn py-1.5 rounded-xl text-xs font-extrabold elevated-bg muted-text">متقدم 🔥</button>
+            </div>
+
+            <button onclick="runSmartGenerator()" class="w-full py-3 rounded-2xl bg-gradient-to-l from-accent to-secondaryNeon text-slate-950 font-black text-xs shadow hover:brightness-110 transition active:scale-95">
+              ⚡ توليد جدول كامل تلقائياً (يمكنك تعديله بحرية)
+            </button>
+          </div>
+
+          <!-- إدارة الأيام التدريبية المخصصة -->
+          <div class="card-bg rounded-3xl p-4 border space-y-3 shadow-lg">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-black">أيام جدولك التدريبي</h3>
+              <button onclick="openNewDayModal()" class="px-3 py-1.5 rounded-xl bg-accentSoft text-accent border border-accent/40 text-xs font-black hover:opacity-80 transition">
+                + إضافة يوم جديد
+              </button>
+            </div>
+
+            <!-- شريط الأيام القابل للتمرير -->
+            <div id="custom-days-bar" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1"></div>
+
+            <!-- تفاصيل اليوم المختار وأدوات التعديل -->
+            <div class="flex items-center justify-between pt-2 border-t border-slate-700/40">
+              <div>
+                <h4 id="active-day-title" class="text-sm font-black text-accent">السبت — يوم الصدر والترايسبس</h4>
+                <p id="active-day-meta" class="text-[11px] muted-text">4 تمارين • جاهز للتدريب</p>
+              </div>
+              <div class="flex gap-1.5">
+                <button onclick="deleteCurrentDay()" class="px-2.5 py-1.5 rounded-xl bg-hotCoral/15 text-hotCoral text-[11px] font-black" title="حذف هذا اليوم">
+                  حذف اليوم
+                </button>
+                <button onclick="startDayWorkout()" class="px-3.5 py-1.5 rounded-xl bg-accent text-slate-950 text-xs font-black shadow">
+                  ابدأ التمرين ▶
+                </button>
+              </div>
+            </div>
+
+            <!-- قائمة تمارين اليوم مع تعديل الجولات والتكرارات والراحة والترتيب -->
+            <div id="day-exercises-editor" class="space-y-2.5"></div>
+
+            <button onclick="switchTab('library')" class="w-full py-2.5 rounded-2xl border border-dashed border-slate-600 text-xs font-black muted-text hover:text-accent hover:border-accent transition">
+              + إضافة تمارين من المكتبة إلى هذا اليوم
+            </button>
+          </div>
+        </div>
+
+        <!-- الوضع الفرعي ب: التدريب الحي (Live Workout) -->
+        <div id="schedule-live-view" class="hidden space-y-3.5">
+          <div id="live-empty-box" class="hidden card-bg rounded-3xl p-6 border text-center space-y-3">
+            <div class="text-4xl">💪</div>
+            <h3 class="text-base font-black">لا توجد تمارين في هذا اليوم!</h3>
+            <p class="text-xs muted-text">أضف تمارين إلى اليوم المختار من منشئ الجداول أو المكتبة.</p>
+            <button onclick="setScheduleMode('builder')" class="px-5 py-2.5 rounded-2xl bg-accent text-slate-950 text-xs font-black">
+              العودة لمنشئ الجداول
+            </button>
+          </div>
+
+          <div id="live-finish-box" class="hidden card-bg rounded-3xl p-6 border border-accent text-center space-y-3 shadow-xl">
+            <div class="text-5xl">🏆</div>
+            <span class="text-xs font-black px-3 py-1 rounded-full bg-accent text-slate-950">+120 نقطة خبرة مكتسبة!</span>
+            <h2 class="text-xl font-black pt-1">أحسنت يا بطل! أنهيت حصة اليوم بنجاح</h2>
+            <p id="live-calories-summary" class="text-xs muted-text">السعرات الحرارية التقديرية المحروقة: 185 سعرة حرارية</p>
+            <button onclick="resetLiveSession()" class="w-full py-3 rounded-2xl bg-accent text-slate-950 font-black text-sm">
+              العودة للجدول
+            </button>
+          </div>
+
+          <div id="live-active-box" class="space-y-3.5">
+            <!-- شريط التقدم والسعرات -->
+            <div class="card-bg rounded-2xl p-3 border space-y-2">
+              <div class="flex justify-between items-center text-xs font-black">
+                <span id="live-step-label">التمرين 1 من 4</span>
+                <span id="live-kcal-label" class="text-hotCoral">🔥 0 سعرة</span>
+                <span id="live-sets-done-label" class="text-accent">0 جولات</span>
+              </div>
+              <div class="w-full h-2 elevated-bg rounded-full overflow-hidden">
+                <div id="live-progress-bar" class="h-full bg-gradient-to-l from-accent to-secondaryNeon transition-all duration-300" style="width: 25%"></div>
+              </div>
+            </div>
+
+            <!-- بطاقة التمرين الجاري -->
+            <div class="card-bg rounded-3xl p-4 border shadow-xl space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span id="live-ex-cat" class="text-[10px] font-black px-2 py-0.5 rounded-lg bg-secondaryNeon/20 text-secondaryNeon">تمارين الضغط</span>
+                  <h2 id="live-ex-title" class="text-lg font-black mt-1">الضغط العادي</h2>
+                  <p id="live-ex-muscle" class="text-xs muted-text">العضلة الأساسية: الصدر الأوسط</p>
+                </div>
+                <div class="text-center elevated-bg px-3 py-2 rounded-2xl">
+                  <span class="block text-[10px] muted-text font-bold">الجولة</span>
+                  <span id="live-set-counter" class="text-base font-black text-accent">1 / 3</span>
+                </div>
+              </div>
+
+              <!-- الرسم التوضيحي -->
+              <div id="live-svg-box" class="rounded-2xl p-3 bg-slate-950/70 border border-slate-800 flex items-center justify-center"></div>
+
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                <div class="elevated-bg p-2.5 rounded-2xl">
+                  <span class="text-[10px] muted-text block">التكرارات المستهدفة</span>
+                  <span id="live-reps-val" class="font-black text-sm">12 تكرار</span>
+                </div>
+                <div class="elevated-bg p-2.5 rounded-2xl">
+                  <span class="text-[10px] muted-text block">وقت الراحة المحدد</span>
+                  <span id="live-rest-val" class="font-black text-secondaryNeon text-sm">45 ثانية</span>
+                </div>
+              </div>
+
+              <button onclick="completeLiveSet()" class="w-full py-3.5 rounded-2xl bg-gradient-to-l from-accent to-secondaryNeon text-slate-950 font-black text-sm shadow-lg transition active:scale-95">
+                ✓ إتمام الجولة (+20 نقطة خبرة) وبدء الراحة
+              </button>
+            </div>
+
+            <!-- مؤقت الراحة الصوتي -->
+            <div class="card-bg rounded-3xl p-4 border space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-black">مؤقت الراحة التنازلي</span>
+                <div class="flex gap-1">
+                  <button onclick="setRestTimerDuration(30)" class="px-2 py-1 rounded-xl text-[11px] font-black elevated-bg">30ث</button>
+                  <button onclick="setRestTimerDuration(45)" class="px-2 py-1 rounded-xl text-[11px] font-black elevated-bg">45ث</button>
+                  <button onclick="setRestTimerDuration(60)" class="px-2 py-1 rounded-xl text-[11px] font-black elevated-bg">60ث</button>
+                  <button onclick="setRestTimerDuration(90)" class="px-2 py-1 rounded-xl text-[11px] font-black elevated-bg">90ث</button>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between elevated-bg rounded-2xl px-4 py-3">
+                <div class="flex items-baseline gap-2">
+                  <span id="rest-timer-display" class="text-3xl font-black text-secondaryNeon">00:45</span>
+                  <span id="rest-timer-state" class="text-[11px] font-bold muted-text">جاهز</span>
+                </div>
+                <div class="flex gap-2">
+                  <button id="rest-toggle-btn" onclick="toggleRestTimer()" class="px-4 py-2 rounded-xl bg-secondaryNeon text-slate-950 text-xs font-black">
+                    تشغيل
+                  </button>
+                  <button onclick="resetRestTimer()" class="px-3 py-2 rounded-xl card-bg text-xs font-bold">
+                    إعادة
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex gap-2">
+                <button onclick="moveLiveExercise(-1)" class="flex-1 py-2.5 rounded-2xl elevated-bg text-xs font-black">← التمرين السابق</button>
+                <button onclick="moveLiveExercise(1)" class="flex-1 py-2.5 rounded-2xl elevated-bg text-xs font-black">التمرين التالي →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================= -->
+      <!-- التبويب 4: سجل الأوزان والقياسات الشخصية + الرسم البياني  -->
+      <!-- ======================================================= -->
+      <section id="tab-measurements" class="hidden space-y-4">
+        <!-- بطاقات الإحصائيات الذكية -->
+        <div class="grid grid-cols-3 gap-2">
+          <div class="card-bg rounded-2xl p-3 border text-center">
+            <span class="text-[10px] muted-text font-bold block">الوزن الحالي</span>
+            <span id="stat-current-weight" class="text-base font-black text-accent mt-0.5 block">72.0 كغم</span>
+          </div>
+          <div class="card-bg rounded-2xl p-3 border text-center">
+            <span class="text-[10px] muted-text font-bold block">التغيير الكلي</span>
+            <span id="stat-weight-change" class="text-base font-black text-secondaryNeon mt-0.5 block">0.0 كغم</span>
+          </div>
+          <div class="card-bg rounded-2xl p-3 border text-center">
+            <span class="text-[10px] muted-text font-bold block">مؤشر الكتلة</span>
+            <span id="stat-bmi-val" class="text-base font-black text-royalPurple mt-0.5 block">23.5</span>
+            <span id="stat-bmi-label" class="text-[9px] font-bold muted-text block">وزن مثالي</span>
+          </div>
+        </div>
+
+        <!-- الرسم البياني التفاعلي لتطور القياسات -->
+        <div class="card-bg rounded-3xl p-4 border space-y-2.5 shadow-lg">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-black">منحنى تطور القياسات</h3>
+            <div class="flex gap-1">
+              <button id="chart-metric-weight" onclick="setChartMetric('weight')" class="px-2.5 py-1 rounded-xl text-[11px] font-black bg-accent text-slate-950">الوزن (كغم)</button>
+              <button id="chart-metric-waist" onclick="setChartMetric('waist')" class="px-2.5 py-1 rounded-xl text-[11px] font-black elevated-bg muted-text">الخصر (سم)</button>
+            </div>
+          </div>
+          <div id="measurements-chart-box" class="w-full h-36 rounded-2xl elevated-bg p-2 flex items-center justify-center"></div>
+        </div>
+
+        <!-- نموذج تسجيل قراءة جديدة -->
+        <div class="card-bg rounded-3xl p-4 border space-y-3 shadow-lg">
+          <h3 class="text-sm font-black flex items-center gap-1.5">
+            <span>📏</span>
+            <span>تسجيل وزن وقياسات جديدة</span>
+          </h3>
+
+          <div class="grid grid-cols-2 gap-2.5 text-xs">
+            <div>
+              <label class="block text-[11px] font-bold muted-text mb-1">الوزن (كغم) *</label>
+              <input id="inp-weight" type="number" step="0.1" placeholder="مثال: 72.5" class="w-full elevated-bg rounded-xl p-2.5 font-black border border-slate-700/40 focus:outline-none focus:border-accent" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold muted-text mb-1">نسبة الدهون (%)</label>
+              <input id="inp-bodyfat" type="number" step="0.1" placeholder="مثال: 15" class="w-full elevated-bg rounded-xl p-2.5 font-black border border-slate-700/40 focus:outline-none focus:border-accent" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold muted-text mb-1">محيط الصدر (سم)</label>
+              <input id="inp-chest" type="number" step="0.5" placeholder="مثال: 98" class="w-full elevated-bg rounded-xl p-2.5 font-black border border-slate-700/40 focus:outline-none focus:border-accent" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold muted-text mb-1">محيط الخصر (سم)</label>
+              <input id="inp-waist" type="number" step="0.5" placeholder="مثال: 80" class="w-full elevated-bg rounded-xl p-2.5 font-black border border-slate-700/40 focus:outline-none focus:border-accent" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold muted-text mb-1">محيط الذراع (سم)</label>
+              <input id="inp-arm" type="number" step="0.5" placeholder="مثال: 35" class="w-full elevated-bg rounded-xl p-2.5 font-black border border-slate-700/40 focus:outline-none focus:border-accent" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold muted-text mb-1">محيط الفخذ (سم)</label>
+              <input id="inp-thigh" type="number" step="0.5" placeholder="مثال: 56" class="w-full elevated-bg rounded-xl p-2.5 font-black border border-slate-700/40 focus:outline-none focus:border-accent" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold muted-text mb-1">ملاحظة اليوم (اختياري)</label>
+            <input id="inp-note" type="text" placeholder="مثال: قياس الصباح بعد التمرين..." class="w-full elevated-bg rounded-xl p-2.5 text-xs font-bold border border-slate-700/40 focus:outline-none focus:border-accent" />
+          </div>
+
+          <button onclick="saveMeasurementRecord()" class="w-full py-3 rounded-2xl bg-accent text-slate-950 font-black text-xs shadow hover:brightness-110 transition active:scale-95">
+            💾 حفظ القراءة في السجل (+30 نقطة خبرة)
+          </button>
+        </div>
+
+        <!-- السجل التاريخي للقياسات -->
+        <div class="space-y-2.5">
+          <h3 class="text-sm font-black">السجل التاريخي للقياسات</h3>
+          <div id="measurements-history-list" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+      <!-- ======================================================= -->
+      <!-- التبويب 5: لوحة التحكم الشاملة بالإعدادات والأوسمة         -->
+      <!-- ======================================================= -->
+      <section id="tab-settings" class="hidden space-y-4">
+
+        <!-- بطاقة الأوسمة والإنجازات الشبابية -->
+        <div class="card-bg rounded-3xl p-4 border space-y-3 shadow-lg">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-black">🏆 الأوسمة والإنجازات الشبابية</h3>
+            <span id="badges-unlocked-count" class="text-xs font-black text-accent">3 / 6 مفتوحة</span>
+          </div>
+          <div id="badges-grid" class="grid grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <!-- إعدادات البيانات الشخصية -->
+        <div class="card-bg rounded-3xl p-4 border space-y-3 shadow-lg">
+          <h3 class="text-sm font-black">👤 البيانات الشخصية والهدف</h3>
+          <div class="grid grid-cols-2 gap-2.5 text-xs">
+            <div class="col-span-2">
+              <label class="block text-[11px] font-bold muted-text mb-1">اسم المتدرب</label>
+              <input id="set-name" type="text" class="w-full elevated-bg rounded-xl p-2.5 font-black border border-slate-700/40" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold muted-text mb-1">العمر (سنة)</label>
+              <input id="set-age" type="number" class="w-full elevated-bg rounded-xl p-2.5 font-black border border-slate-700/40" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold muted-text mb-1">الطول (سم)</label>
+              <input id="set-height" type="number" class="w-full elevated-bg rounded-xl p-2.5 font-black border border-slate-700/40" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold muted-text mb-1">الهدف التدريبي</label>
+              <select id="set-goal" class="w-full elevated-bg rounded-xl p-2.5 font-black border border-slate-700/40">
+                <option value="تضخيم وبناء عضلي">تضخيم وبناء عضلي</option>
+                <option value="تنشيف وحرق الدهون">تنشيف وحرق الدهون</option>
+                <option value="قوة ولياقة كاليستنكس">قوة ولياقة كاليستنكس</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold muted-text mb-1">هدف شرب الماء (أكواب)</label>
+              <input id="set-water-goal" type="number" min="4" max="20" class="w-full elevated-bg rounded-xl p-2.5 font-black border border-slate-700/40" />
+            </div>
+          </div>
+        </div>
+
+        <!-- إعدادات التمرين والمؤقت -->
+        <div class="card-bg rounded-3xl p-4 border space-y-3 shadow-lg">
+          <h3 class="text-sm font-black">⏱️ إعدادات التمرين والمؤقت</h3>
+          <div class="grid grid-cols-2 gap-2.5 text-xs">
+            <div>
+              <label class="block text-[11px] font-bold muted-text mb-1">الراحة الافتراضية (ثانية)</label>
+              <input id="set-default-rest" type="number" min="10" max="300" step="5" class="w-full elevated-bg rounded-xl p-2.5 font-black border border-slate-700/40" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold muted-text mb-1">الجولات الافتراضية</label>
+              <input id="set-default-sets" type="number" min="1" max="10" class="w-full elevated-bg rounded-xl p-2.5 font-black border border-slate-700/40" />
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between elevated-bg p-3 rounded-2xl text-xs font-bold">
+            <span>🔊 تفعيل المؤثرات الصوتية للمؤقت</span>
+            <input id="set-sound-enabled" type="checkbox" class="w-5 h-5 accent-lime-400" />
+          </div>
+          <div class="flex items-center justify-between elevated-bg p-3 rounded-2xl text-xs font-bold">
+            <span>📳 تفعيل الاهتزاز عند انتهاء الراحة</span>
+            <input id="set-vibrate-enabled" type="checkbox" class="w-5 h-5 accent-lime-400" />
+          </div>
+        </div>
+
+        <!-- إعدادات المظهر والألوان الشبابية -->
+        <div class="card-bg rounded-3xl p-4 border space-y-3 shadow-lg">
+          <h3 class="text-sm font-black">🎨 المظهر والألوان الشبابية</h3>
+
+          <div class="flex items-center justify-between elevated-bg p-2.5 rounded-2xl text-xs font-black">
+            <span>وضع العرض:</span>
+            <div class="flex gap-1.5">
+              <button id="theme-dark-btn" onclick="setThemeMode('dark')" class="px-3 py-1.5 rounded-xl bg-accent text-slate-950">الوضع الليلي 🌙</button>
+              <button id="theme-light-btn" onclick="setThemeMode('light')" class="px-3 py-1.5 rounded-xl card-bg muted-text">الوضع النهاري ☀️</button>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <span class="text-xs font-bold muted-text block">اختر لونك الرياضي المفضل:</span>
+            <div class="grid grid-cols-4 gap-2">
+              <button onclick="setAccentColor('#CCFF00')" class="py-2 rounded-xl font-black text-[11px] bg-[#CCFF00] text-slate-950 shadow">أخضر نيون</button>
+              <button onclick="setAccentColor('#FF5E3A')" class="py-2 rounded-xl font-black text-[11px] bg-[#FF5E3A] text-white shadow">برتقالي ناري</button>
+              <button onclick="setAccentColor('#00E5FF')" class="py-2 rounded-xl font-black text-[11px] bg-[#00E5FF] text-slate-950 shadow">أزرق كهربائي</button>
+              <button onclick="setAccentColor('#C77DFF')" class="py-2 rounded-xl font-black text-[11px] bg-[#C77DFF] text-slate-950 shadow">بنفسجي شبابي</button>
+            </div>
+          </div>
+
+          <button onclick="saveAllSettings()" class="w-full py-3.5 rounded-2xl bg-accent text-slate-950 font-black text-xs shadow hover:brightness-110 transition active:scale-95">
+            ✓ حفظ كافة الإعدادات وتطبيقها
+          </button>
+        </div>
+
+        <!-- إدارة البيانات والنسخ الاحتياطي -->
+        <div class="card-bg rounded-3xl p-4 border space-y-2.5 shadow-lg">
+          <h3 class="text-sm font-black">🗂️ إدارة البيانات والنسخ الاحتياطي</h3>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="exportBackupText()" class="py-2.5 rounded-xl elevated-bg text-xs font-black hover:opacity-80 transition">
+              📋 نسخ بياناتي احتياطياً
+            </button>
+            <button onclick="resetAllFactoryData()" class="py-2.5 rounded-xl bg-hotCoral/15 text-hotCoral text-xs font-black hover:bg-hotCoral/25 transition">
+              ⚠️ إعادة ضبط المصنع
+            </button>
+          </div>
+          <textarea id="backup-export-area" rows="2" readonly class="hidden w-full elevated-bg rounded-xl p-2 text-[10px] font-bold border border-slate-700/40"></textarea>
+        </div>
+
+        <!-- بطاقة حقوق العمل البارزة -->
+        <footer class="rounded-3xl p-4 bg-gradient-to-l from-accent/20 via-royalPurple/15 to-secondaryNeon/20 border border-accent/50 text-center space-y-1">
+          <p class="text-xs font-black text-accent">🎓 تم العمل من قبل الطالب حسن محمد احمد</p>
+          <p class="text-[11px] muted-text">تطبيق عضلتي برو — نظام التدريب الذكي واستهداف العضلات</p>
+        </footer>
+      </section>
+
+    </main>
+
+    <!-- إشعار منبثق -->
+    <div id="toast-banner" class="fixed top-28 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-2">
+      <div class="bg-slate-900/95 border border-accent text-white px-4 py-2.5 rounded-2xl shadow-2xl flex items-center gap-2 text-xs font-black backdrop-blur-md">
+        <span class="w-2 h-2 rounded-full bg-accent"></span>
+        <span id="toast-text">تم الحفظ بنجاح</span>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- نافذة تفاصيل التمرين السفلية                              -->
+    <!-- ========================================================= -->
+    <div id="exercise-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-end justify-center" onclick="closeExerciseModal()">
+      <div class="w-full max-w-[450px] card-bg border-t border-slate-700 rounded-t-3xl p-5 pb-8 space-y-3.5 bottom-sheet-enter max-h-[88vh] overflow-y-auto" onclick="event.stopPropagation()">
+        <div class="w-12 h-1.5 bg-slate-600 rounded-full mx-auto"></div>
+
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="modal-category" class="text-[11px] font-black px-2.5 py-0.5 rounded-lg bg-accentSoft text-accent">تمارين الضغط</span>
+              <span id="modal-difficulty" class="text-[11px] font-bold px-2.5 py-0.5 rounded-lg elevated-bg">متوسط</span>
+            </div>
+            <h2 id="modal-title" class="text-xl font-black mt-1.5">الضغط العادي</h2>
+          </div>
+          <button onclick="closeExerciseModal()" class="w-9 h-9 rounded-full elevated-bg flex items-center justify-center text-base font-black">✕</button>
+        </div>
+
+        <div id="modal-warning-box" class="hidden bg-hotCoral/15 border border-hotCoral/50 rounded-2xl p-3 flex items-start gap-2">
+          <span class="text-base">⚠️</span>
+          <p id="modal-warning-text" class="text-xs font-bold text-hotCoral leading-relaxed"></p>
+        </div>
+
+        <div id="modal-diagram-container" class="rounded-2xl p-3.5 bg-slate-950/75 border border-slate-800 flex flex-col items-center"></div>
+
+        <div class="grid grid-cols-1 gap-2">
+          <div class="elevated-bg rounded-2xl p-3 border border-accent/30">
+            <span class="text-xs font-black text-accent block mb-0.5">🎯 العضلة الأساسية:</span>
+            <p id="modal-primary-text" class="text-xs font-bold"></p>
+          </div>
+          <div class="elevated-bg rounded-2xl p-3 border border-secondaryNeon/30">
+            <span class="text-xs font-black text-secondaryNeon block mb-0.5">🔥 العضلات المساعدة:</span>
+            <p id="modal-secondary-text" class="text-xs font-bold"></p>
+          </div>
+        </div>
+
+        <div class="elevated-bg rounded-2xl p-3.5 space-y-1">
+          <h4 class="text-xs font-black">طريقة الأداء الصحيح:</h4>
+          <p id="modal-tips" class="text-xs muted-text leading-relaxed"></p>
+        </div>
+
+        <!-- اختيار اليوم لإضافة التمرين مباشرة -->
+        <div class="flex gap-2">
+          <select id="modal-target-day-select" class="elevated-bg rounded-2xl px-3 py-3 text-xs font-black border border-slate-700/50"></select>
+          <button id="modal-add-btn" class="flex-1 py-3 rounded-2xl bg-accent text-slate-950 font-black text-xs shadow">
+            + إضافة التمرين إلى هذا اليوم
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- نافذة إضافة تمرين مخصص جديد                               -->
+    <!-- ========================================================= -->
+    <div id="custom-ex-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-end justify-center" onclick="closeCustomExerciseModal()">
+      <div class="w-full max-w-[450px] card-bg border-t border-slate-700 rounded-t-3xl p-5 pb-8 space-y-3.5 bottom-sheet-enter" onclick="event.stopPropagation()">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-black">+ إضافة تمرين مخصص جديد</h3>
+          <button onclick="closeCustomExerciseModal()" class="w-8 h-8 rounded-full elevated-bg font-black">✕</button>
+        </div>
+        <div class="space-y-2.5 text-xs">
+          <div>
+            <label class="block text-[11px] font-bold muted-text mb-1">اسم التمرين بالعربية *</label>
+            <input id="cust-ex-name" type="text" placeholder="مثال: ضغط العقلة المتفجر" class="w-full elevated-bg rounded-xl p-2.5 font-black border border-slate-700/40" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] font-bold muted-text mb-1">العضلة الأساسية</label>
+              <select id="cust-ex-muscle" class="w-full elevated-bg rounded-xl p-2.5 font-black border border-slate-700/40">
+                <option value="chest">الصدر</option>
+                <option value="back">الظهر</option>
+                <option value="shoulders">الكتف</option>
+                <option value="biceps">البايسبس</option>
+                <option value="triceps">الترايسبس</option>
+                <option value="abs">البطن والجذع</option>
+                <option value="quads">الفخذ الأمامي</option>
+                <option value="glutes">الأرداف</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold muted-text mb-1">مستوى الصعوبة</label>
+              <select id="cust-ex-diff" class="w-full elevated-bg rounded-xl p-2.5 font-black border border-slate-700/40">
+                <option value="مبتدئ">مبتدئ</option>
+                <option value="متوسط">متوسط</option>
+                <option value="متقدم 🔥">متقدم 🔥</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold muted-text mb-1">العضلات المساعدة</label>
+            <input id="cust-ex-sec" type="text" placeholder="مثال: الكتف الأمامي، الجذع" class="w-full elevated-bg rounded-xl p-2.5 font-bold border border-slate-700/40" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold muted-text mb-1">شرح طريقة الأداء</label>
+            <input id="cust-ex-tips" type="text" placeholder="اكتب خطوات تنفيذ التمرين..." class="w-full elevated-bg rounded-xl p-2.5 font-bold border border-slate-700/40" />
+          </div>
+        </div>
+        <button onclick="saveCustomExercise()" class="w-full py-3 rounded-2xl bg-accent text-slate-950 font-black text-xs shadow">
+          ✓ حفظ التمرين وإضافته للمكتبة
+        </button>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- نافذة إضافة يوم تدريبي جديد في الجدول                     -->
+    <!-- ========================================================= -->
+    <div id="new-day-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-end justify-center" onclick="closeNewDayModal()">
+      <div class="w-full max-w-[450px] card-bg border-t border-slate-700 rounded-t-3xl p-5 pb-8 space-y-3.5 bottom-sheet-enter" onclick="event.stopPropagation()">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-black">+ إضافة يوم تدريبي جديد</h3>
+          <button onclick="closeNewDayModal()" class="w-8 h-8 rounded-full elevated-bg font-black">✕</button>
+        </div>
+        <div class="space-y-2.5 text-xs">
+          <div>
+            <label class="block text-[11px] font-bold muted-text mb-1">اسم اليوم أو عنوان الحصة *</label>
+            <input id="new-day-name" type="text" placeholder="مثال: الثلاثاء — يوم الأرجل والبطن" class="w-full elevated-bg rounded-xl p-2.5 font-black border border-slate-700/40" />
+          </div>
+        </div>
+        <button onclick="createNewScheduleDay()" class="w-full py-3 rounded-2xl bg-accent text-slate-950 font-black text-xs shadow">
+          ✓ إنشاء اليوم التدريبي
+        </button>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- شريط التنقل السفلي الثابت (5 تبويبات عربية)               -->
+    <!-- ========================================================= -->
+    <nav class="fixed bottom-0 w-full max-w-[450px] z-40 glass-bar border-t border-slate-800/80 px-1 py-2 flex items-center justify-around">
+      <button onclick="switchTab('muscles')" data-tab="muscles" class="nav-btn flex flex-col items-center gap-0.5 py-1 px-2 rounded-2xl text-accent transition">
+        <span class="text-base">💪</span>
+        <span class="text-[10px] font-black">العضلات</span>
+      </button>
+
+      <button onclick="switchTab('library')" data-tab="library" class="nav-btn flex flex-col items-center gap-0.5 py-1 px-2 rounded-2xl muted-text transition">
+        <span class="text-base">📚</span>
+        <span class="text-[10px] font-extrabold">التمارين</span>
+      </button>
+
+      <button onclick="switchTab('schedule')" data-tab="schedule" class="nav-btn flex flex-col items-center gap-0.5 py-1 px-2 rounded-2xl muted-text transition">
+        <span class="text-base">📋</span>
+        <span class="text-[10px] font-extrabold">الجدول والتدريب</span>
+      </button>
+
+      <button onclick="switchTab('measurements')" data-tab="measurements" class="nav-btn flex flex-col items-center gap-0.5 py-1 px-2 rounded-2xl muted-text transition">
+        <span class="text-base">⚖️</span>
+        <span class="text-[10px] font-extrabold">قياسات الجسم</span>
+      </button>
+
+      <button onclick="switchTab('settings')" data-tab="settings" class="nav-btn flex flex-col items-center gap-0.5 py-1 px-2 rounded-2xl muted-text transition">
+        <span class="text-base">🏆</span>
+        <span class="text-[10px] font-extrabold">الإعدادات والأوسمة</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- محرك التطبيق الكامل وقاعدة البيانات العربية (44 تمريناً)   -->
+  <!-- ========================================================= -->
+  <script>
+    const MUSCLE_META = {
+      all: { label: 'جميع العضلات', view: 'front', note: 'اضغط على أي عضلة في المجسم التشريحي لعرض التمارين التي تشغّلها كعضلة أساسية أو مساعدة بدقة.' },
+      chest: { label: 'الصدر', view: 'front', note: 'اجمع بين تمارين الضغط (العادي والواسع والمائل) وتمارين المتوازي لتفعيل جميع ألياف الصدر العلوية والوسطى.' },
+      shoulders: { label: 'الكتف', view: 'front', note: 'ضغط البايك وضغط البلانش المائل هما سر بناء أكتاف قوية وعريضة بوزن الجسم.' },
+      biceps: { label: 'البايسبس', view: 'front', note: 'تنبيه تشريحي: تمارين الضغط لا تستهدف البايسبس بصورة مباشرة؛ لاستهداف البايسبس بقوة اختر العقلة المعكوسة أو العقلة المعكوسة الضيقة!' },
+      triceps: { label: 'الترايسبس', view: 'back', note: 'المتوازي العادي والضغط الماسي هما الأقوى للترايسبس. تنبيه: متوازي البنش يضع ضغطاً كبيراً على مفصل الكتف وليس ضرورياً.' },
+      forearms: { label: 'الساعد والقبضة', view: 'front', note: 'عقلة المنشفة وجميع تمارين العقلة والتعلق تضاعف قوة القبضة والساعدين.' },
+      abs: { label: 'البطن والجذع', view: 'front', note: 'تنقسم عضلات البطن إلى المستقيمة والمائلة والعميقة. اجمع بين الطحن والبلانك والالتفاف الروسي لبناء جذع متكامل.' },
+      back: { label: 'الظهر', view: 'back', note: 'العقلة العادية والواسعة وعقلة لوح الكتف تبني عرض الظهر وتقوي عضلات تثبيت لوح الكتف.' },
+      quads: { label: 'الفخذ الأمامي', view: 'front', note: 'السكوات والسكوات البلغاري والجلوس على الجدار تركز الحمل على عضلات الفخذ الأمامية.' },
+      hamstrings: { label: 'الفخذ الخلفي', view: 'back', note: 'الرفعة الميتة الرومانية بساق واحدة وجسر الأرداف يبنيان قوة الفخذ الخلفي والتوازن.' },
+      glutes: { label: 'الأرداف', view: 'back', note: 'جسر الأرداف بساق واحدة والطعن العكسي والسكوات البلغاري من أقوى تمارين الأرداف.' },
+      calves: { label: 'السمانة', view: 'back', note: 'رفع السمانة واقفاً وبساق واحدة يشغلان عضلة السمانة السطحية والعميقة.' }
+    };
+
+    // قاعدة بيانات الـ 44 تمريناً بالكامل باللغة العربية
+    const BASE_EXERCISES = [
+      // 1. تمارين الضغط (10)
+      { id: 'push-1', num: 1, category: 'pushups', catAr: 'تمارين الضغط', ar: 'الضغط العادي', primaryMuscles: ['chest'], primaryText: 'الصدر الأوسط', secondaryMuscles: ['triceps', 'shoulders', 'abs'], secondaryText: 'الترايسبس، الكتف الأمامي، عضلات البطن', difficulty: 'مبتدئ', poseType: 'pushup_standard', tips: 'يداك بعرض الكتفين وجسمك مستقيم كالسهم، انزل بصدرك قرب الأرض ثم ادفع بقوة.' },
+      { id: 'push-2', num: 2, category: 'pushups', catAr: 'تمارين الضغط', ar: 'الضغط الواسع', primaryMuscles: ['chest'], primaryText: 'الصدر', secondaryMuscles: ['shoulders', 'triceps'], secondaryText: 'الكتف الأمامي، الترايسبس', difficulty: 'مبتدئ', poseType: 'pushup_wide', tips: 'وسّع فتحة اليدين أكثر من عرض الكتفين لزيادة التمدد على ألياف الصدر الخارجية.' },
+      { id: 'push-3', num: 3, category: 'pushups', catAr: 'تمارين الضغط', ar: 'الضغط الماسي', primaryMuscles: ['triceps'], primaryText: 'الترايسبس', secondaryMuscles: ['chest', 'shoulders'], secondaryText: 'الصدر، الكتف الأمامي', difficulty: 'متوسط', poseType: 'pushup_diamond', tips: 'شكّل ماسة بالسبابتين والإبهامين أسفل الصدر وأبقِ مرفقيك قريبين من جسمك.' },
+      { id: 'push-4', num: 4, category: 'pushups', catAr: 'تمارين الضغط', ar: 'الضغط المائل للأعلى', primaryMuscles: ['chest'], primaryText: 'الصدر', secondaryMuscles: ['triceps', 'shoulders'], secondaryText: 'الترايسبس، الكتف الأمامي', difficulty: 'مبتدئ', poseType: 'pushup_incline', tips: 'ضع يديك على مقعد مرتفع لتخفيف المقاومة والتركيز على الصدر السفلي.' },
+      { id: 'push-5', num: 5, category: 'pushups', catAr: 'تمارين الضغط', ar: 'الضغط المائل للأسفل', primaryMuscles: ['chest'], primaryText: 'الصدر العلوي', secondaryMuscles: ['shoulders', 'triceps'], secondaryText: 'الكتف الأمامي، الترايسبس', difficulty: 'متوسط', poseType: 'pushup_decline', tips: 'ارفع قدميك على مقعد ويديك على الأرض لتركيز الحمل على الصدر العلوي والكتف الأمامي.' },
+      { id: 'push-6', num: 6, category: 'pushups', catAr: 'تمارين الضغط', ar: 'ضغط الرامي', primaryMuscles: ['chest'], primaryText: 'الصدر', secondaryMuscles: ['triceps', 'shoulders'], secondaryText: 'الترايسبس، الكتف', difficulty: 'متقدم 🔥', poseType: 'pushup_archer', tips: 'افتح ذراعيك بمدى واسع وانزل نحو يد واحدة بينما تبقى الذراع الأخرى مفرودة.' },
+      { id: 'push-7', num: 7, category: 'pushups', catAr: 'تمارين الضغط', ar: 'ضغط البايك', primaryMuscles: ['shoulders'], primaryText: 'الكتف الأمامي والجانبي', secondaryMuscles: ['triceps', 'chest'], secondaryText: 'الترايسبس، الجزء العلوي من الصدر', difficulty: 'متوسط', poseType: 'pushup_pike', tips: 'ارفع الورك عالياً بشكل زاوية حادة وانزل برأسك للأمام بين يديك لتفجير الأكتاف.' },
+      { id: 'push-8', num: 8, category: 'pushups', catAr: 'تمارين الضغط', ar: 'ضغط البلانش المائل', primaryMuscles: ['shoulders', 'chest'], primaryText: 'الكتف الأمامي والصدر', secondaryMuscles: ['triceps', 'abs'], secondaryText: 'الترايسبس، عضلات الجذع', difficulty: 'متقدم 🔥', poseType: 'pushup_pseudo', tips: 'أرجع يديك بمستوى الخصر مع تدوير الأصابع للخارج وميل الجسم للأمام بقوة.' },
+      { id: 'push-9', num: 9, category: 'pushups', catAr: 'تمارين الضغط', ar: 'الضغط ضيق القبضة', primaryMuscles: ['triceps'], primaryText: 'الترايسبس', secondaryMuscles: ['chest', 'shoulders'], secondaryText: 'الصدر، الكتف الأمامي', difficulty: 'متوسط', poseType: 'pushup_diamond', tips: 'اجعل المسافة بين يديك أضيق من الكتفين وألصق المرفقين بالجانبين طوال الحركة.' },
+      { id: 'push-10', num: 10, category: 'pushups', catAr: 'تمارين الضغط', ar: 'الضغط غير المتساوي', primaryMuscles: ['chest'], primaryText: 'الصدر', secondaryMuscles: ['triceps', 'shoulders', 'abs'], secondaryText: 'الترايسبس، الكتف، الجذع', difficulty: 'متوسط', poseType: 'pushup_staggered', tips: 'قدّم يداً للأمام وأخّر الأخرى بمحاذاة الخصر ثم بدّل بينهما لتحدي الثبات والتوازن.' },
+
+      // 2. تمارين العقلة (9)
+      { id: 'pull-1', num: 1, category: 'pullups', catAr: 'تمارين العقلة', ar: 'العقلة العادية', primaryMuscles: ['back'], primaryText: 'العضلة الظهرية العريضة', secondaryMuscles: ['biceps', 'forearms'], secondaryText: 'البايسبس، العضلة العضدية، الساعد', difficulty: 'متوسط', poseType: 'pullup_standard', tips: 'قبضة أمامية أعرض بقليل من الكتفين، اسحب صدرك نحو البار حتى يتجاوز الذقن البار.' },
+      { id: 'pull-2', num: 2, category: 'pullups', catAr: 'تمارين العقلة', ar: 'العقلة المعكوسة', primaryMuscles: ['back', 'biceps'], primaryText: 'الظهر والبايسبس', secondaryMuscles: ['forearms'], secondaryText: 'الساعد، العضلة العضدية', difficulty: 'مبتدئ', poseType: 'pullup_chin', tips: 'أمسك البار بقبضة معكوسة لعزل البايسبس والظهر السفلي بقوة.' },
+      { id: 'pull-3', num: 3, category: 'pullups', catAr: 'تمارين العقلة', ar: 'العقلة الواسعة', primaryMuscles: ['back'], primaryText: 'الظهر العريض', secondaryMuscles: ['forearms'], secondaryText: 'العضلات المحيطة بلوح الكتف والساعد', difficulty: 'متقدم 🔥', poseType: 'pullup_wide', tips: 'امسك البار بقبضة واسعة لبناء عرض الظهر وتفعيل العضلات المحيطة بلوح الكتف.' },
+      { id: 'pull-4', num: 4, category: 'pullups', catAr: 'تمارين العقلة', ar: 'العقلة المعكوسة الضيقة', primaryMuscles: ['biceps', 'back'], primaryText: 'البايسبس والظهر', secondaryMuscles: ['forearms'], secondaryText: 'الساعد، العضلة العضدية', difficulty: 'متوسط', poseType: 'pullup_chin', tips: 'قرب يديك بقبضة معكوسة لوضع أقصى حمل ممكن على عضلة البايسبس.' },
+      { id: 'pull-5', num: 5, category: 'pullups', catAr: 'تمارين العقلة', ar: 'العقلة المحايدة', primaryMuscles: ['back'], primaryText: 'الظهر', secondaryMuscles: ['biceps', 'forearms'], secondaryText: 'البايسبس، العضلة العضدية، الساعد', difficulty: 'متوسط', poseType: 'pullup_standard', tips: 'راحة اليدين متقابلتان؛ مريح جداً للمفاصل ويوازن الحمل بين الظهر والذراعين.' },
+      { id: 'pull-6', num: 6, category: 'pullups', catAr: 'تمارين العقلة', ar: 'عقلة الكوماندوز', primaryMuscles: ['back'], primaryText: 'الظهر', secondaryMuscles: ['biceps', 'forearms', 'abs'], secondaryText: 'البايسبس، الساعد، عضلات الجذع', difficulty: 'متقدم 🔥', poseType: 'pullup_commando', tips: 'امسك البار بشكل جانبي بيد أمام الأخرى، واسحب جسمك بالتناوب على جانبي البار.' },
+      { id: 'pull-7', num: 7, category: 'pullups', catAr: 'تمارين العقلة', ar: 'عقلة الرامي', primaryMuscles: ['back'], primaryText: 'الظهر', secondaryMuscles: ['biceps', 'forearms', 'shoulders'], secondaryText: 'البايسبس، الساعد، الكتف', difficulty: 'متقدم 🔥', poseType: 'pullup_archer', tips: 'اسحب جسمك باتجاه يد واحدة مع إبقاء الذراع الأخرى مفرودة جانباً.' },
+      { id: 'pull-8', num: 8, category: 'pullups', catAr: 'تمارين العقلة', ar: 'عقلة لوح الكتف', primaryMuscles: ['back'], primaryText: 'عضلات تثبيت لوح الكتف', secondaryMuscles: ['back'], secondaryText: 'الظهر العريض وشبه المنحرفة', difficulty: 'مبتدئ', poseType: 'pullup_scapular', tips: 'بذراعين ممدودتين، اسحب كتفيك للأسفل والخلف لرفع جسمك دون ثني المرفقين.' },
+      { id: 'pull-9', num: 9, category: 'pullups', catAr: 'تمارين العقلة', ar: 'عقلة المنشفة', primaryMuscles: ['back'], primaryText: 'الظهر', secondaryMuscles: ['forearms', 'biceps'], secondaryText: 'القبضة، الساعد، البايسبس', difficulty: 'متقدم 🔥', poseType: 'pullup_towel', tips: 'لف منشفة رياضية سميكة حول البار وأمسك طرفيها؛ يضاعف قوة القبضة والساعدين بشكل مذهل.' },
+
+      // 3. تمارين المتوازي (4)
+      { id: 'dip-1', num: 1, category: 'dips', catAr: 'تمارين المتوازي', ar: 'المتوازي العادي', primaryMuscles: ['triceps', 'chest'], primaryText: 'الترايسبس والصدر', secondaryMuscles: ['shoulders'], secondaryText: 'الكتف الأمامي', difficulty: 'متوسط', poseType: 'dip_parallel', tips: 'أقوى تمرين علوي في الكاليستنكس! مل بجذعك قليلاً للأمام لتفعيل الصدر أو ابقَ عمودياً للترايسبس.' },
+      { id: 'dip-2', num: 2, category: 'dips', catAr: 'تمارين المتوازي', ar: 'متوازي البنش', primaryMuscles: ['triceps'], primaryText: 'الترايسبس', secondaryMuscles: ['shoulders', 'chest'], secondaryText: 'الكتف والصدر', difficulty: 'مبتدئ', poseType: 'dip_bench', warning: 'تنبيه مهم: قد يضع ضغطاً كبيراً على مفصل الكتف؛ ليس ضرورياً لأداء تدريب الترايسبس.', tips: 'ضع يديك على حافة المقعد خلفك، ولا تنزل بعمق مفرط لتجنب إجهاد الكتف الأمامي.' },
+      { id: 'dip-3', num: 3, category: 'dips', catAr: 'تمارين المتوازي', ar: 'متوازي البار المستقيم', primaryMuscles: ['triceps', 'chest'], primaryText: 'الترايسبس والصدر', secondaryMuscles: ['shoulders'], secondaryText: 'الكتف الأمامي', difficulty: 'متقدم 🔥', poseType: 'dip_bar', tips: 'ارتكز فوق بار العقلة المستقيم وانزل بصدرك نحو البار ثم ادفع بقوة.' },
+      { id: 'dip-4', num: 4, category: 'dips', catAr: 'تمارين المتوازي', ar: 'المتوازي المساعد', primaryMuscles: ['triceps', 'chest'], primaryText: 'الترايسبس والصدر', secondaryMuscles: ['shoulders'], secondaryText: 'الكتف الأمامي', difficulty: 'مبتدئ', poseType: 'dip_parallel', tips: 'استخدم حبل مقاومة أسفل الركبتين لتخفيف وزن الجسم وإتقان المدى الحركي الكامل.' },
+
+      // 4. تمارين البطن والجذع (10)
+      { id: 'abs-1', num: 1, category: 'abs', catAr: 'تمارين البطن والجذع', ar: 'طحن البطن العادي', primaryMuscles: ['abs'], primaryText: 'المستقيمة البطنية', secondaryMuscles: [], secondaryText: 'عزل مباشر لعضلات البطن', difficulty: 'مبتدئ', poseType: 'core_crunch', tips: 'استلقِ على ظهرك واثنِ ركبتيك، ارفع لوحي الكتف عبر عصر البطن دون شد الرقبة.' },
+      { id: 'abs-2', num: 2, category: 'abs', catAr: 'تمارين البطن والجذع', ar: 'طحن البطن العكسي', primaryMuscles: ['abs'], primaryText: 'المستقيمة البطنية', secondaryMuscles: ['quads'], secondaryText: 'مثنيات الورك', difficulty: 'مبتدئ', poseType: 'core_reverse_crunch', tips: 'ارفع ركبتيك وحوضك نحو الصدر بتحكم بطيء لاستهداف الجزء السفلي من البطن.' },
+      { id: 'abs-3', num: 3, category: 'abs', catAr: 'تمارين البطن والجذع', ar: 'البلانك الثابت', primaryMuscles: ['abs'], primaryText: 'عضلات البطن العميقة والمستقيمة', secondaryMuscles: ['shoulders', 'glutes'], secondaryText: 'الكتف والأرداف', difficulty: 'مبتدئ', poseType: 'core_plank', tips: 'ارتكز على الساعدين، اقبض عضلات البطن والأرداف وحافظ على استقامة الظهر.' },
+      { id: 'abs-4', num: 4, category: 'abs', catAr: 'تمارين البطن والجذع', ar: 'البلانك الجانبي', primaryMuscles: ['abs'], primaryText: 'العضلات البطنية المائلة', secondaryMuscles: ['shoulders', 'glutes'], secondaryText: 'عضلات الورك والكتف', difficulty: 'مبتدئ', poseType: 'core_sideplank', tips: 'ارتكز على ساعد واحد وارفع الورك عالياً لتقوية عضلات الجذع الجانبية والخصر.' },
+      { id: 'abs-5', num: 5, category: 'abs', catAr: 'تمارين البطن والجذع', ar: 'رفع الأرجل مستلقياً', primaryMuscles: ['abs'], primaryText: 'عضلات البطن', secondaryMuscles: ['quads'], secondaryText: 'مثنيات الورك', difficulty: 'متوسط', poseType: 'core_legraises', tips: 'ارفع ساقيك ممدودتين حتى زاوية قائمة ثم أنزلهما ببطء قبل ملامسة الأرض بقليل.' },
+      { id: 'abs-6', num: 6, category: 'abs', catAr: 'تمارين البطن والجذع', ar: 'رفع الركبتين معلقاً', primaryMuscles: ['abs'], primaryText: 'البطن المستقيمة', secondaryMuscles: ['forearms', 'quads'], secondaryText: 'مثنيات الورك والساعد', difficulty: 'متوسط', poseType: 'core_hanging', tips: 'تعلق بالبار واسحب ركبتيك نحو صدرك مع تجنب تأرجح الجسم.' },
+      { id: 'abs-7', num: 7, category: 'abs', catAr: 'تمارين البطن والجذع', ar: 'طحن الدراجة الهوائية', primaryMuscles: ['abs'], primaryText: 'البطن المستقيمة والمائلة', secondaryMuscles: [], secondaryText: 'يشمل كامل عضلات البطن', difficulty: 'مبتدئ', poseType: 'core_bicycle', tips: 'بدّل بين المرفق الأيمن والركبة اليسرى بإيقاع منتظم لتشغيل البطن المستقيمة والمائلة معاً.' },
+      { id: 'abs-8', num: 8, category: 'abs', catAr: 'تمارين البطن والجذع', ar: 'متسلق الجبال', primaryMuscles: ['abs'], primaryText: 'عضلات الجذع', secondaryMuscles: ['shoulders', 'quads'], secondaryText: 'الكتف ومثنيات الورك', difficulty: 'مبتدئ', poseType: 'core_climbers', tips: 'من وضعية الضغط العالي، اسحب ركبتيك بالتتابع نحو الصدر بسرعة وثبات.' },
+      { id: 'abs-9', num: 9, category: 'abs', catAr: 'تمارين البطن والجذع', ar: 'تمرين الحشرة الميتة', primaryMuscles: ['abs'], primaryText: 'عضلات البطن العميقة', secondaryMuscles: ['quads'], secondaryText: 'مثنيات الورك', difficulty: 'مبتدئ', poseType: 'core_deadbug', tips: 'أنزل الذراع اليمنى والساق اليسرى معاً مع إبقاء أسفل الظهر ملتصقاً بالأرض.' },
+      { id: 'abs-10', num: 10, category: 'abs', catAr: 'تمارين البطن والجذع', ar: 'الالتفاف الروسي', primaryMuscles: ['abs'], primaryText: 'البطن المائلة', secondaryMuscles: ['abs'], secondaryText: 'المستقيمة البطنية', difficulty: 'متوسط', poseType: 'core_twist', tips: 'أمل جذعك للخلف ولف كتفيك يميناً ويساراً بتحكم كامل لتحديد الخصر.' },
+
+      // 5. تمارين الأرجل (11)
+      { id: 'leg-1', num: 1, category: 'legs', catAr: 'تمارين الأرجل', ar: 'السكوات بوزن الجسم', primaryMuscles: ['quads', 'glutes'], primaryText: 'الفخذ الأمامي والأرداف', secondaryMuscles: ['hamstrings', 'calves'], secondaryText: 'الفخذ الخلفي والسمانة', difficulty: 'مبتدئ', poseType: 'leg_squat', tips: 'ادفع الورك للخلف وانزل بعمق مع إبقاء الصدر مرفوعاً والكعبين ثابتين على الأرض.' },
+      { id: 'leg-2', num: 2, category: 'legs', catAr: 'تمارين الأرجل', ar: 'سكوات السومو', primaryMuscles: ['quads', 'glutes'], primaryText: 'الفخذ الداخلي والأرداف', secondaryMuscles: ['quads'], secondaryText: 'الفخذ الأمامي', difficulty: 'مبتدئ', poseType: 'leg_sumo', tips: 'افتح قدميك بمسافة واسعة وأصابع القدم للخارج لاستهداف الفخذ الداخلي.' },
+      { id: 'leg-3', num: 3, category: 'legs', catAr: 'تمارين الأرجل', ar: 'الطعن الأمامي', primaryMuscles: ['quads', 'glutes'], primaryText: 'الفخذ الأمامي والأرداف', secondaryMuscles: ['hamstrings'], secondaryText: 'الفخذ الخلفي', difficulty: 'مبتدئ', poseType: 'leg_lunge', tips: 'اخطُ للأمام وانزل بالركبة الخلفية بزاوية قائمة دون تجاوز الركبة الأمامية لمشط القدم.' },
+      { id: 'leg-4', num: 4, category: 'legs', catAr: 'تمارين الأرجل', ar: 'الطعن العكسي', primaryMuscles: ['glutes', 'quads'], primaryText: 'الأرداف والفخذ الأمامي', secondaryMuscles: ['hamstrings'], secondaryText: 'الفخذ الخلفي', difficulty: 'مبتدئ', poseType: 'leg_lunge', tips: 'اخطُ للخلف؛ يركز أكثر على الأرداف ويحمي مفصل الركبة من الضغط الأمامي.' },
+      { id: 'leg-5', num: 5, category: 'legs', catAr: 'تمارين الأرجل', ar: 'السكوات البلغاري', primaryMuscles: ['quads', 'glutes'], primaryText: 'الفخذ الأمامي والأرداف', secondaryMuscles: ['hamstrings', 'abs'], secondaryText: 'الفخذ الخلفي وعضلات التوازن', difficulty: 'متقدم 🔥', poseType: 'leg_bulgarian', tips: 'ضع قدمك الخلفية على مقعد وانزل بساقك الأمامية بعمق؛ ملك تمارين الأرجل.' },
+      { id: 'leg-6', num: 6, category: 'legs', catAr: 'تمارين الأرجل', ar: 'جسر الأرداف', primaryMuscles: ['glutes'], primaryText: 'الأرداف', secondaryMuscles: ['hamstrings'], secondaryText: 'الفخذ الخلفي', difficulty: 'مبتدئ', poseType: 'leg_bridge', tips: 'ادفع بكعبيك لرفع الحوض عالياً واعصر عضلات الأرداف لمدة ثانية في الأعلى.' },
+      { id: 'leg-7', num: 7, category: 'legs', catAr: 'تمارين الأرجل', ar: 'جسر الأرداف بساق واحدة', primaryMuscles: ['glutes'], primaryText: 'الأرداف', secondaryMuscles: ['hamstrings', 'abs'], secondaryText: 'الفخذ الخلفي وعضلات الجذع', difficulty: 'متوسط', poseType: 'leg_single_bridge', tips: 'ارفع ساقاً مستقيمة في الهواء وادفع بالساق الأخرى لمضاعفة عزل الأرداف.' },
+      { id: 'leg-8', num: 8, category: 'legs', catAr: 'تمارين الأرجل', ar: 'رفع السمانة واقفاً', primaryMuscles: ['calves'], primaryText: 'عضلة السمانة السطحية', secondaryMuscles: ['calves'], secondaryText: 'عضلة السمانة العميقة', difficulty: 'مبتدئ', poseType: 'leg_calf', tips: 'اصعد على أطراف أصابع القدم لأقصى مدى ممكن وانزل ببطء وتحكم.' },
+      { id: 'leg-9', num: 9, category: 'legs', catAr: 'تمارين الأرجل', ar: 'رفع السمانة بساق واحدة', primaryMuscles: ['calves'], primaryText: 'السمانة', secondaryMuscles: ['calves'], secondaryText: 'عضلة السمانة العميقة', difficulty: 'متوسط', poseType: 'leg_calf', tips: 'استند على جدار للتوازن ونفذ التمرين بساق واحدة لزيادة الشدة.' },
+      { id: 'leg-10', num: 10, category: 'legs', catAr: 'تمارين الأرجل', ar: 'الجلوس على الجدار', primaryMuscles: ['quads'], primaryText: 'الفخذ الأمامي', secondaryMuscles: ['glutes'], secondaryText: 'الأرداف', difficulty: 'مبتدئ', poseType: 'leg_wallsit', tips: 'ألصق ظهرك بالجدار واثنِ الركبتين بزاوية قائمة واثبت بقوة.' },
+      { id: 'leg-11', num: 11, category: 'legs', catAr: 'تمارين الأرجل', ar: 'الرفعة الميتة الرومانية بساق واحدة', primaryMuscles: ['hamstrings', 'glutes'], primaryText: 'الفخذ الخلفي والأرداف', secondaryMuscles: ['abs'], secondaryText: 'عضلات التوازن والجذع', difficulty: 'متقدم 🔥', poseType: 'leg_rdl', tips: 'مل بجذعك للأمام مع مد الساق الحرة للخلف باستقامة واحدة لتقوية الفخذ الخلفي.' }
+    ];
+
+    // الحالة العامة للتطبيق
+    let appData = {
+      settings: {
+        name: 'بطل الكاليستنكس',
+        age: 21,
+        height: 175,
+        goal: 'تضخيم وبناء عضلي',
+        waterGoal: 8,
+        defaultRest: 45,
+        defaultSets: 3,
+        soundEnabled: true,
+        vibrateEnabled: true,
+        theme: 'dark',
+        accent: '#CCFF00'
+      },
+      xp: 350,
+      streak: 5,
+      waterCount: 4,
+      challengeDone: false,
+      customExercises: [],
+      scheduleDays: [
+        {
+          id: 'day-1',
+          name: 'السبت — دفع علوي (صدر وترايسبس)',
+          items: [
+            { exId: 'push-1', sets: 3, reps: '15 تكرار', rest: 45 },
+            { exId: 'dip-1', sets: 3, reps: '10 تكرار', rest: 60 },
+            { exId: 'push-7', sets: 3, reps: '10 تكرار', rest: 45 },
+            { exId: 'push-3', sets: 3, reps: '10 تكرار', rest: 45 }
+          ]
+        },
+        {
+          id: 'day-2',
+          name: 'الأحد — سحب علوي (ظهر وبايسبس)',
+          items: [
+            { exId: 'pull-1', sets: 3, reps: '8 تكرار', rest: 60 },
+            { exId: 'pull-2', sets: 3, reps: '10 تكرار', rest: 60 },
+            { exId: 'pull-9', sets: 3, reps: '6 تكرار', rest: 60 },
+            { exId: 'pull-8', sets: 3, reps: '12 تكرار', rest: 45 }
+          ]
+        },
+        {
+          id: 'day-3',
+          name: 'الاثنين — أرجل وبطن فولاذي',
+          items: [
+            { exId: 'leg-1', sets: 4, reps: '15 تكرار', rest: 45 },
+            { exId: 'leg-3', sets: 3, reps: '12 لكل ساق', rest: 45 },
+            { exId: 'abs-3', sets: 3, reps: '45 ثانية', rest: 30 },
+            { exId: 'abs-7', sets: 3, reps: '20 تكرار', rest: 30 }
+          ]
+        }
+      ],
+      measurements: [
+        { id: 'm-1', date: '2026-12-01', weight: 74.0, bodyfat: 17.5, chest: 96, waist: 83, arm: 34, thigh: 55, note: 'بداية البرنامج التدريبي' },
+        { id: 'm-2', date: '2026-12-12', weight: 73.1, bodyfat: 16.5, chest: 97, waist: 81.5, arm: 34.5, thigh: 55.5, note: 'تحسن ملحوظ في العقلة' },
+        { id: 'm-3', date: '2026-12-25', weight: 72.2, bodyfat: 15.8, chest: 98, waist: 80, arm: 35, thigh: 56, note: 'التزام ممتاز وشرب ماء منتظم' }
+      ]
+    };
+
+    let uiState = {
+      activeTab: 'muscles',
+      bodyView: 'front',
+      selectedMuscle: 'all',
+      targetMode: 'primary',
+      libraryCategory: 'all',
+      scheduleMode: 'builder',
+      activeDayIndex: 0,
+      smartSplit: 'fullbody',
+      smartLevel: 'intermediate',
+      liveExIndex: 0,
+      liveSetNum: 1,
+      liveSetsCompleted: 0,
+      liveCalories: 0,
+      restRemaining: 45,
+      restRunning: false,
+      restTimerId: null,
+      chartMetric: 'weight',
+      challengeSec: 30,
+      challengeRunning: false,
+      challengeTimerId: null
+    };
+
+    // دمج التمارين الأساسية مع التمارين المخصصة
+    function getAllExercises() {
+      return [...BASE_EXERCISES, ...appData.customExercises];
+    }
+
+    // حفظ واسترجاع البيانات محلياً
+    function saveState() {
+      try {
+        localStorage.setItem('adalati_hassan_v3', JSON.stringify(appData));
+      } catch (e) {}
+      refreshHeaderUI();
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem('adalati_hassan_v3');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appData = { ...appData, ...parsed, settings: { ...appData.settings, ...(parsed.settings || {}) } };
+        }
+      } catch (e) {}
+      applyThemeAndColors();
+      refreshHeaderUI();
+    }
+
+    function applyThemeAndColors() {
+      const html = document.documentElement;
+      if (appData.settings.theme === 'light') {
+        html.classList.add('light-theme');
+      } else {
+        html.classList.remove('light-theme');
+      }
+      html.style.setProperty('--accent-color', appData.settings.accent);
+      html.style.setProperty('--accent-soft', appData.settings.accent + '26');
+      html.style.setProperty('--accent-glow', appData.settings.accent + '66');
+    }
+
+    function refreshHeaderUI() {
+      const level = Math.floor(appData.xp / 100) + 1;
+      const pct = appData.xp % 100;
+      const titles = ['مبتدئ الطموح 🌱', 'مقاتل الكاليستنكس ⚡', 'بطل الشارع 🔥', 'وحش الكاليستنكس 🦁', 'أسطورة الوزن الحر 👑'];
+      const rank = titles[Math.min(titles.length - 1, Math.floor((level - 1) / 2))];
+
+      document.getElementById('header-user-greeting').textContent = `أهلاً يا ${appData.settings.name} • ${rank}`;
+      document.getElementById('header-streak').textContent = `${appData.streak} أيام`;
+      document.getElementById('header-xp-text').textContent = `${appData.xp} نقطة خبرة`;
+      document.getElementById('header-xp-bar').style.width = `${pct}%`;
+      document.getElementById('header-level-text').textContent = `المستوى ${level}`;
+      document.getElementById('total-ex-badge').textContent = getAllExercises().length;
+    }
+
+    function grantXP(amount, msg = '') {
+      appData.xp += amount;
+      saveState();
+      if (msg) showToast(`${msg} (+${amount} نقطة خبرة) ⚡`);
+    }
+
+    // إشعار منبثق
+    let toastTimer;
+    function showToast(text) {
+      const el = document.getElementById('toast-banner');
+      document.getElementById('toast-text').textContent = text;
+      el.classList.remove('opacity-0', '-translate-y-2');
+      el.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('opacity-0', '-translate-y-2');
+        el.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    // تنبيه صوتي واهتزاز للمؤقت
+    function playAlertFeedback(type = 'done') {
+      if (appData.settings.vibrateEnabled && navigator.vibrate) {
+        navigator.vibrate(type === 'done' ? [200, 100, 200] : 80);
+      }
+      if (!appData.settings.soundEnabled) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.type = type === 'done' ? 'triangle' : 'sine';
+        osc.frequency.setValueAtTime(type === 'done' ? 780 : 520, ctx.currentTime);
+        gain.gain.setValueAtTime(0.22, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.35);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.35);
+      } catch (e) {}
+    }
+
+    // =========================================================
+    // التنقل بين التبويبات الخمسة
+    // =========================================================
+    function switchTab(tab) {
+      uiState.activeTab = tab;
+      ['muscles', 'library', 'schedule', 'measurements', 'settings'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.classList.toggle('text-accent', active);
+        btn.classList.toggle('muted-text', !active);
+      });
+
+      if (tab === 'muscles') renderMusclesTab();
+      if (tab === 'library') renderLibrary();
+      if (tab === 'schedule') renderScheduleTab();
+      if (tab === 'measurements') renderMeasurementsTab();
+      if (tab === 'settings') renderSettingsTab();
+
+      document.getElementById('main-content').scrollTop = 0;
+    }
+
+    // =========================================================
+    // التبويب 1: خريطة العضلات + تحدي اليوم + متتبع الماء
+    // =========================================================
+    function handleDailyChallenge() {
+      const btn = document.getElementById('challenge-btn');
+      const timerTxt = document.getElementById('challenge-timer-text');
+      if (appData.challengeDone) {
+        showToast('لقد أنجزت تحدي اليوم مسبقاً! 🏆');
+        return;
+      }
+      if (uiState.challengeRunning) return;
+
+      uiState.challengeRunning = true;
+      uiState.challengeSec = 30;
+      btn.textContent = 'جاري التحدي...';
+      timerTxt.classList.remove('hidden');
+      timerTxt.textContent = '00:30';
+      playAlertFeedback('step');
+
+      uiState.challengeTimerId = setInterval(() => {
+        uiState.challengeSec -= 1;
+        timerTxt.textContent = `00:${String(uiState.challengeSec).padStart(2, '0')}`;
+        if (uiState.challengeSec <= 0) {
+          clearInterval(uiState.challengeTimerId);
+          uiState.challengeRunning = false;
+          appData.challengeDone = true;
+          timerTxt.classList.add('hidden');
+          btn.textContent = 'تم الإنجاز ✓';
+          btn.className = 'px-3.5 py-2.5 rounded-2xl bg-royalPurple text-white font-black text-xs';
+          playAlertFeedback('done');
+          grantXP(50, 'كفو! أنهيت تحدي اليوم السريع');
+        }
+      }, 1000);
+    }
+
+    function changeWater(delta) {
+      appData.waterCount = Math.max(0, Math.min(25, appData.waterCount + delta));
+      saveState();
+      renderWaterTracker();
+      if (delta > 0 && appData.waterCount === appData.settings.waterGoal) {
+        grantXP(25, '💧 أحسنت! حققت هدف شرب الماء اليومي');
+      }
+    }
+
+    function renderWaterTracker() {
+      const goal = appData.settings.waterGoal || 8;
+      const cur = appData.waterCount;
+      const pct = Math.min(100, Math.round((cur / goal) * 100));
+      document.getElementById('water-subtitle').textContent = `الهدف اليومي: ${goal} أكواب (${(goal * 0.25).toFixed(1)} لتر)`;
+      document.getElementById('water-count-badge').textContent = `${cur} / ${goal}`;
+      document.getElementById('water-progress-bar').style.width = `${pct}%`;
+    }
+
+    function setBodyView(view) {
+      uiState.bodyView = view;
+      document.getElementById('svg-body-front').classList.toggle('hidden', view !== 'front');
+      document.getElementById('svg-body-back').classList.toggle('hidden', view !== 'back');
+      document.getElementById('btn-view-front').className = view === 'front'
+        ? 'flex-1 py-1.5 text-xs font-black rounded-xl bg-accent text-slate-950 transition'
+        : 'flex-1 py-1.5 text-xs font-black rounded-xl muted-text transition';
+      document.getElementById('btn-view-back').className = view === 'back'
+        ? 'flex-1 py-1.5 text-xs font-black rounded-xl bg-accent text-slate-950 transition'
+        : 'flex-1 py-1.5 text-xs font-black rounded-xl muted-text transition';
+    }
+
+    function setTargetMode(mode) {
+      uiState.targetMode = mode;
+      document.getElementById('mode-primary').className = mode === 'primary'
+        ? 'px-2.5 py-1 rounded-xl text-[11px] font-black bg-accent text-slate-950 transition'
+        : 'px-2.5 py-1 rounded-xl text-[11px] font-black card-bg muted-text transition';
+      document.getElementById('mode-both').className = mode === 'both'
+        ? 'px-2.5 py-1 rounded-xl text-[11px] font-black bg-secondaryNeon text-slate-950 transition'
+        : 'px-2.5 py-1 rounded-xl text-[11px] font-black card-bg muted-text transition';
+      renderMusclesTab();
+    }
+
+    function selectMuscle(key) {
+      uiState.selectedMuscle = key;
+      const meta = MUSCLE_META[key] || MUSCLE_META.all;
+      if (key !== 'all' && meta.view !== uiState.bodyView) setBodyView(meta.view);
+      renderMusclesTab();
+    }
+
+    function renderMusclesTab() {
+      renderWaterTracker();
+      if (appData.challengeDone) {
+        const btn = document.getElementById('challenge-btn');
+        btn.textContent = 'تم الإنجاز ✓';
+        btn.className = 'px-3.5 py-2.5 rounded-2xl bg-royalPurple text-white font-black text-xs';
+      }
+
+      const pillsContainer = document.getElementById('muscle-pills-container');
+      pillsContainer.innerHTML = Object.keys(MUSCLE_META).map(k => {
+        const active = uiState.selectedMuscle === k;
+        return `<button onclick="selectMuscle('${k}')" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-black transition ${active ? 'bg-accent text-slate-950' : 'elevated-bg muted-text'}">${MUSCLE_META[k].label}</button>`;
+      }).join('');
+
+      const m = uiState.selectedMuscle;
+      const meta = MUSCLE_META[m] || MUSCLE_META.all;
+      document.querySelectorAll('.muscle-zone').forEach(el => {
+        el.classList.toggle('active-primary', m !== 'all' && el.dataset.muscle === m);
+      });
+
+      document.getElementById('selected-muscle-badge').textContent = meta.label;
+      document.getElementById('coach-note-text').textContent = meta.note;
+
+      const allEx = getAllExercises();
+      const filtered = allEx.filter(ex => {
+        if (m === 'all') return true;
+        const p = ex.primaryMuscles.includes(m);
+        const s = ex.secondaryMuscles.includes(m);
+        return uiState.targetMode === 'primary' ? p : (p || s);
+      });
+
+      document.getElementById('muscle-results-heading').textContent = m === 'all' ? 'جميع التمارين المتاحة' : `تمارين تستهدف: ${meta.label}`;
+      document.getElementById('muscle-results-count').textContent = `${filtered.length} تمرين`;
+      document.getElementById('muscle-exercises-list').innerHTML = filtered.map(ex => renderExerciseCard(ex, m)).join('');
+    }
+
+    // رسم توضيحي متحرك لوضعية البداية (أ) والنهاية (ب) باللغة العربية فقط
+    function buildArabicPoseSVG(poseType, compact = true) {
+      const h = compact ? 'h-20' : 'h-32';
+      const cA = appData.settings.accent || '#CCFF00';
+      const cB = '#00F5D4';
+      let shapes = '';
+
+      if (poseType.startsWith('pushup')) {
+        shapes = `
+          <g class="auto-pose-a" stroke="${cA}" stroke-width="3" stroke-linecap="round" fill="none">
+            <line x1="10" y1="66" x2="92" y2="66" stroke="#334155" stroke-width="2"/>
+            <line x1="24" y1="48" x2="68" y2="36"/>
+            <line x1="68" y1="36" x2="72" y2="65"/>
+            <circle cx="76" cy="32" r="5" fill="${cA}"/>
+            <text x="34" y="15" fill="${cA}" stroke="none" font-size="9" font-weight="bold">وضعية البداية</text>
+          </g>
+          <g class="auto-pose-b" transform="translate(105,0)" stroke="${cB}" stroke-width="3" stroke-linecap="round" fill="none">
+            <line x1="10" y1="66" x2="92" y2="66" stroke="#334155" stroke-width="2"/>
+            <line x1="24" y1="54" x2="68" y2="51"/>
+            <polyline points="68,51 62,57 72,65"/>
+            <circle cx="77" cy="48" r="5" fill="${cB}"/>
+            <text x="34" y="15" fill="${cB}" stroke="none" font-size="9" font-weight="bold">وضعية النزول</text>
+          </g>
+        `;
+      } else if (poseType.startsWith('pullup')) {
+        shapes = `
+          <g class="auto-pose-a" stroke="${cA}" stroke-width="3" stroke-linecap="round" fill="none">
+            <line x1="18" y1="14" x2="82" y2="14" stroke="#64748B" stroke-width="3.5"/>
+            <line x1="38" y1="14" x2="44" y2="32"/>
+            <line x1="62" y1="14" x2="56" y2="32"/>
+            <circle cx="50" cy="27" r="5" fill="${cA}"/>
+            <line x1="50" y1="33" x2="50" y2="68"/>
+            <text x="14" y="68" fill="${cA}" stroke="none" font-size="9" font-weight="bold">تعلق</text>
+          </g>
+          <g class="auto-pose-b" transform="translate(105,0)" stroke="${cB}" stroke-width="3" stroke-linecap="round" fill="none">
+            <line x1="18" y1="18" x2="82" y2="18" stroke="#64748B" stroke-width="3.5"/>
+            <polyline points="38,18 33,30 44,24"/>
+            <polyline points="62,18 67,30 56,24"/>
+            <circle cx="50" cy="12" r="5" fill="${cB}"/>
+            <line x1="50" y1="20" x2="50" y2="60"/>
+            <text x="14" y="68" fill="${cB}" stroke="none" font-size="9" font-weight="bold">سحب</text>
+          </g>
+        `;
+      } else if (poseType.startsWith('dip')) {
+        shapes = `
+          <g class="auto-pose-a" stroke="${cA}" stroke-width="3" stroke-linecap="round" fill="none">
+            <line x1="32" y1="36" x2="32" y2="68" stroke="#64748B" stroke-width="3"/>
+            <line x1="68" y1="36" x2="68" y2="68" stroke="#64748B" stroke-width="3"/>
+            <line x1="26" y1="36" x2="74" y2="36" stroke="#64748B" stroke-width="3"/>
+            <circle cx="50" cy="14" r="5" fill="${cA}"/>
+            <line x1="50" y1="20" x2="50" y2="64"/>
+            <text x="10" y="22" fill="${cA}" stroke="none" font-size="9" font-weight="bold">دفع</text>
+          </g>
+          <g class="auto-pose-b" transform="translate(105,0)" stroke="${cB}" stroke-width="3" stroke-linecap="round" fill="none">
+            <line x1="32" y1="36" x2="32" y2="68" stroke="#64748B" stroke-width="3"/>
+            <line x1="68" y1="36" x2="68" y2="68" stroke="#64748B" stroke-width="3"/>
+            <line x1="26" y1="36" x2="74" y2="36" stroke="#64748B" stroke-width="3"/>
+            <circle cx="50" cy="24" r="5" fill="${cB}"/>
+            <line x1="50" y1="30" x2="50" y2="68"/>
+            <text x="10" y="22" fill="${cB}" stroke="none" font-size="9" font-weight="bold">نزول</text>
+          </g>
+        `;
+      } else if (poseType.startsWith('core')) {
+        shapes = `
+          <g class="auto-pose-a" stroke="${cA}" stroke-width="3" stroke-linecap="round" fill="none">
+            <line x1="8" y1="64" x2="92" y2="64" stroke="#334155" stroke-width="2"/>
+            <polyline points="18,60 34,44 48,60 72,60"/>
+            <circle cx="79" cy="56" r="5" fill="${cA}"/>
+            <text x="34" y="16" fill="${cA}" stroke="none" font-size="9" font-weight="bold">وضعية البداية</text>
+          </g>
+          <g class="auto-pose-b" transform="translate(105,0)" stroke="${cB}" stroke-width="3" stroke-linecap="round" fill="none">
+            <line x1="8" y1="64" x2="92" y2="64" stroke="#334155" stroke-width="2"/>
+            <polyline points="22,42 44,58 66,42"/>
+            <circle cx="72" cy="36" r="5" fill="${cB}"/>
+            <text x="34" y="16" fill="${cB}" stroke="none" font-size="9" font-weight="bold">الانقباض</text>
+          </g>
+        `;
+      } else {
+        shapes = `
+          <g class="auto-pose-a" stroke="${cA}" stroke-width="3" stroke-linecap="round" fill="none">
+            <line x1="15" y1="68" x2="85" y2="68" stroke="#334155" stroke-width="2"/>
+            <circle cx="50" cy="14" r="5" fill="${cA}"/>
+            <line x1="50" y1="20" x2="50" y2="66"/>
+            <text x="12" y="22" fill="${cA}" stroke="none" font-size="9" font-weight="bold">وقوف</text>
+          </g>
+          <g class="auto-pose-b" transform="translate(105,0)" stroke="${cB}" stroke-width="3" stroke-linecap="round" fill="none">
+            <line x1="15" y1="68" x2="85" y2="68" stroke="#334155" stroke-width="2"/>
+            <circle cx="54" cy="28" r="5" fill="${cB}"/>
+            <polyline points="52,34 40,48 56,50 54,66"/>
+            <text x="12" y="22" fill="${cB}" stroke="none" font-size="9" font-weight="bold">نزول</text>
+          </g>
+        `;
+      }
+
+      return `
+        <svg class="w-full ${h}" viewBox="0 0 210 76" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="103" y1="10" x2="103" y2="68" stroke="#334155" stroke-dasharray="3 3" stroke-width="1"/>
+          ${shapes}
+        </svg>
+      `;
+    }
+
+    function renderExerciseCard(ex, highlightMuscle = 'all') {
+      const isPrimary = highlightMuscle !== 'all' && ex.primaryMuscles.includes(highlightMuscle);
+      const isSecondary = highlightMuscle !== 'all' && !isPrimary && ex.secondaryMuscles.includes(highlightMuscle);
+
+      return `
+        <div onclick="openExerciseModal('${ex.id}')" class="card-bg border rounded-3xl p-3.5 transition cursor-pointer active:scale-[0.99] shadow-md">
+          <div class="flex items-start justify-between gap-2.5">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-[10px] font-black px-2 py-0.5 rounded-lg elevated-bg">${ex.catAr}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-lg elevated-bg muted-text">${ex.difficulty}</span>
+                ${isPrimary ? `<span class="text-[10px] font-black px-2 py-0.5 rounded-lg bg-accent text-slate-950">🎯 أساسي</span>` : ''}
+                ${isSecondary ? `<span class="text-[10px] font-black px-2 py-0.5 rounded-lg bg-secondaryNeon text-slate-950">🔥 مساعد</span>` : ''}
+                ${ex.warning ? `<span class="text-[10px] font-black px-2 py-0.5 rounded-lg bg-hotCoral/20 text-hotCoral">⚠️ تنبيه</span>` : ''}
+              </div>
+              <h4 class="text-sm font-black mt-1.5 truncate">${ex.num}. ${ex.ar}</h4>
+            </div>
+
+            <button onclick="event.stopPropagation(); quickAddToActiveDay('${ex.id}')"
+              class="shrink-0 px-2.5 h-9 rounded-2xl bg-accentSoft text-accent border border-accent/40 font-black text-xs hover:bg-accent hover:text-slate-950 transition">
+              + للجدول
+            </button>
+          </div>
+
+          <div class="mt-2.5 rounded-2xl p-2 bg-slate-950/75 border border-slate-800/80">
+            ${buildArabicPoseSVG(ex.poseType, true)}
+          </div>
+
+          <div class="mt-2.5 space-y-1 text-xs">
+            <div class="flex items-start gap-1.5">
+              <span class="shrink-0 text-[10px] font-black px-1.5 py-0.5 rounded bg-accentSoft text-accent">أساسي</span>
+              <span class="font-bold leading-snug">${ex.primaryText}</span>
+            </div>
+            <div class="flex items-start gap-1.5">
+              <span class="shrink-0 text-[10px] font-black px-1.5 py-0.5 rounded bg-secondaryNeon/20 text-secondaryNeon">مساعد</span>
+              <span class="muted-text font-semibold leading-snug">${ex.secondaryText}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================
+    // التبويب 2: المكتبة الكاملة + إضافة تمرين مخصص
+    // =========================================================
+    function setLibraryCategory(cat) {
+      uiState.libraryCategory = cat;
+      document.querySelectorAll('.cat-pill').forEach(btn => {
+        const active = btn.dataset.cat === cat;
+        btn.className = active
+          ? 'cat-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-black bg-accent text-slate-950 transition'
+          : 'cat-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-extrabold elevated-bg muted-text transition';
+      });
+      renderLibrary();
+    }
+
+    function renderLibrary() {
+      const q = (document.getElementById('library-search').value || '').trim().toLowerCase();
+      const filtered = getAllExercises().filter(ex => {
+        const matchCat = uiState.libraryCategory === 'all' || ex.category === uiState.libraryCategory;
+        const matchQ = !q || ex.ar.toLowerCase().includes(q) || ex.primaryText.toLowerCase().includes(q) || ex.secondaryText.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      const list = document.getElementById('library-exercises-list');
+      list.innerHTML = filtered.length === 0
+        ? `<div class="card-bg rounded-2xl p-6 text-center text-xs muted-text border">لا توجد تمارين مطابقة للبحث.</div>`
+        : filtered.map(ex => renderExerciseCard(ex)).join('');
+    }
+
+    function openCustomExerciseModal() {
+      document.getElementById('custom-ex-modal').classList.remove('hidden');
+    }
+    function closeCustomExerciseModal() {
+      document.getElementById('custom-ex-modal').classList.add('hidden');
+    }
+
+    function saveCustomExercise() {
+      const name = document.getElementById('cust-ex-name').value.trim();
+      if (!name) {
+        showToast('يرجى كتابة اسم التمرين أولاً');
+        return;
+      }
+      const muscle = document.getElementById('cust-ex-muscle').value;
+      const diff = document.getElementById('cust-ex-diff').value;
+      const sec = document.getElementById('cust-ex-sec').value.trim() || 'عضلات مساعدة متنوعة';
+      const tips = document.getElementById('cust-ex-tips').value.trim() || 'نفذ التمرين بتحكم كامل وتنفس منتظم.';
+
+      const newEx = {
+        id: 'cust-' + Date.now(),
+        num: appData.customExercises.length + 1,
+        category: 'custom',
+        catAr: 'تماريني الخاصة',
+        ar: name,
+        primaryMuscles: [muscle],
+        primaryText: MUSCLE_META[muscle]?.label || 'عضلة مخصصة',
+        secondaryMuscles: [],
+        secondaryText: sec,
+        difficulty: diff,
+        poseType: 'pushup_standard',
+        tips: tips
+      };
+
+      appData.customExercises.push(newEx);
+      saveState();
+      closeCustomExerciseModal();
+      document.getElementById('cust-ex-name').value = '';
+      setLibraryCategory('custom');
+      grantXP(25, '✓ تمت إضافة تمرينك المخصص للمكتبة');
+    }
+
+    // =========================================================
+    // التبويب 3: منشئ الجداول المخصصة والتدريب الحي
+    // =========================================================
+    function setScheduleMode(mode) {
+      uiState.scheduleMode = mode;
+      document.getElementById('schedule-builder-view').classList.toggle('hidden', mode !== 'builder');
+      document.getElementById('schedule-live-view').classList.toggle('hidden', mode !== 'live');
+
+      document.getElementById('subtab-builder-btn').className = mode === 'builder'
+        ? 'flex-1 py-2 text-xs font-black rounded-xl bg-accent text-slate-950 transition'
+        : 'flex-1 py-2 text-xs font-black rounded-xl muted-text transition';
+      document.getElementById('subtab-live-btn').className = mode === 'live'
+        ? 'flex-1 py-2 text-xs font-black rounded-xl bg-accent text-slate-950 transition'
+        : 'flex-1 py-2 text-xs font-black rounded-xl muted-text transition';
+
+      if (mode === 'builder') renderScheduleBuilder();
+      if (mode === 'live') renderLiveWorkout();
+    }
+
+    function renderScheduleTab() {
+      setScheduleMode(uiState.scheduleMode);
+    }
+
+    function setSmartSplit(split) {
+      uiState.smartSplit = split;
+      document.querySelectorAll('.split-btn').forEach(btn => {
+        btn.className = btn.dataset.split === split
+          ? 'split-btn py-2 px-1 rounded-xl text-[11px] font-black bg-secondaryNeon text-slate-950'
+          : 'split-btn py-2 px-1 rounded-xl text-[11px] font-extrabold elevated-bg muted-text';
+      });
+    }
+
+    function setSmartLevel(lvl) {
+      uiState.smartLevel = lvl;
+      document.querySelectorAll('.lvl-btn').forEach(btn => {
+        btn.className = btn.dataset.lvl === lvl
+          ? 'lvl-btn py-1.5 rounded-xl text-xs font-black bg-accent text-slate-950'
+          : 'lvl-btn py-1.5 rounded-xl text-xs font-extrabold elevated-bg muted-text';
+      });
+    }
+
+    function runSmartGenerator() {
+      const lvl = uiState.smartLevel;
+      const split = uiState.smartSplit;
+      const sets = appData.settings.defaultSets || 3;
+      const rest = appData.settings.defaultRest || 45;
+
+      const makeItems = (ids, reps) => ids.map(exId => ({ exId, sets, reps, rest }));
+
+      if (split === 'fullbody') {
+        appData.scheduleDays = [
+          {
+            id: 'day-' + Date.now(),
+            name: 'اليوم الشامل — كامل الجسم',
+            items: makeItems(
+              lvl === 'beginner' ? ['push-4', 'pull-8', 'dip-4', 'leg-1', 'abs-3'] :
+              lvl === 'intermediate' ? ['push-1', 'pull-2', 'dip-1', 'leg-3', 'abs-6'] :
+              ['push-6', 'pull-9', 'dip-3', 'leg-5', 'abs-6'],
+              lvl === 'beginner' ? '12 تكرار' : '10 تكرار'
+            )
+          }
+        ];
+      } else if (split === 'upperlower') {
+        appData.scheduleDays = [
+          {
+            id: 'day-u-' + Date.now(),
+            name: 'اليوم الأول — الجزء العلوي',
+            items: makeItems(
+              lvl === 'beginner' ? ['push-1', 'pull-8', 'dip-4', 'push-7'] : ['dip-1', 'pull-1', 'push-5', 'pull-4', 'push-3'],
+              '10 تكرار'
+            )
+          },
+          {
+            id: 'day-l-' + Date.now(),
+            name: 'اليوم الثاني — الأرجل والبطن',
+            items: makeItems(
+              lvl === 'beginner' ? ['leg-1', 'leg-6', 'leg-8', 'abs-1', 'abs-3'] : ['leg-5', 'leg-11', 'leg-7', 'abs-5', 'abs-10'],
+              '15 تكرار'
+            )
+          }
+        ];
+      } else {
+        appData.scheduleDays = [
+          {
+            id: 'day-p1-' + Date.now(),
+            name: 'يوم الدفع — صدر وأكتاف وترايسبس',
+            items: makeItems(lvl === 'beginner' ? ['push-1', 'push-2', 'dip-4', 'push-7'] : ['dip-1', 'push-5', 'push-7', 'push-3'], '12 تكرار')
+          },
+          {
+            id: 'day-p2-' + Date.now(),
+            name: 'يوم السحب — ظهر وبايسبس وساعد',
+            items: makeItems(lvl === 'beginner' ? ['pull-8', 'pull-2', 'pull-5'] : ['pull-1', 'pull-2', 'pull-9', 'pull-4'], '8 تكرار')
+          },
+          {
+            id: 'day-p3-' + Date.now(),
+            name: 'يوم الأرجل والجذع',
+            items: makeItems(lvl === 'beginner' ? ['leg-1', 'leg-2', 'leg-6', 'abs-3'] : ['leg-5', 'leg-11', 'leg-7', 'abs-6', 'abs-7'], '15 تكرار')
+          }
+        ];
+      }
+
+      uiState.activeDayIndex = 0;
+      saveState();
+      renderScheduleBuilder();
+      showToast('⚡ تم توليد الجدول بالكامل ويمكنك تعديله بحرية!');
+    }
+
+    function openNewDayModal() {
+      document.getElementById('new-day-modal').classList.remove('hidden');
+    }
+    function closeNewDayModal() {
+      document.getElementById('new-day-modal').classList.add('hidden');
+    }
+
+    function createNewScheduleDay() {
+      const name = document.getElementById('new-day-name').value.trim();
+      if (!name) {
+        showToast('اكتب اسم اليوم أولاً');
+        return;
+      }
+      appData.scheduleDays.push({ id: 'day-' + Date.now(), name, items: [] });
+      uiState.activeDayIndex = appData.scheduleDays.length - 1;
+      document.getElementById('new-day-name').value = '';
+      saveState();
+      closeNewDayModal();
+      renderScheduleBuilder();
+      showToast('✓ تمت إضافة اليوم الجديد إلى جدولك');
+    }
+
+    function deleteCurrentDay() {
+      if (appData.scheduleDays.length <= 1) {
+        showToast('يجب أن يحتوي الجدول على يوم واحد على الأقل');
+        return;
+      }
+      appData.scheduleDays.splice(uiState.activeDayIndex, 1);
+      uiState.activeDayIndex = Math.max(0, uiState.activeDayIndex - 1);
+      saveState();
+      renderScheduleBuilder();
+      showToast('تم حذف اليوم التدريبي');
+    }
+
+    function selectScheduleDay(idx) {
+      uiState.activeDayIndex = idx;
+      renderScheduleBuilder();
+    }
+
+    function updateDayItemField(itemIdx, field, val) {
+      const day = appData.scheduleDays[uiState.activeDayIndex];
+      if (!day || !day.items[itemIdx]) return;
+      day.items[itemIdx][field] = field === 'reps' ? val : (parseInt(val, 10) || 1);
+      saveState();
+    }
+
+    function moveDayItem(itemIdx, dir) {
+      const day = appData.scheduleDays[uiState.activeDayIndex];
+      const targetIdx = itemIdx + dir;
+      if (!day || targetIdx < 0 || targetIdx >= day.items.length) return;
+      const temp = day.items[itemIdx];
+      day.items[itemIdx] = day.items[targetIdx];
+      day.items[targetIdx] = temp;
+      saveState();
+      renderScheduleBuilder();
+    }
+
+    function removeDayItem(itemIdx) {
+      const day = appData.scheduleDays[uiState.activeDayIndex];
+      if (!day) return;
+      day.items.splice(itemIdx, 1);
+      saveState();
+      renderScheduleBuilder();
+      showToast('تمت إزالة التمرين من اليوم');
+    }
+
+    function quickAddToActiveDay(exId) {
+      const day = appData.scheduleDays[uiState.activeDayIndex] || appData.scheduleDays[0];
+      if (!day) return;
+      day.items.push({
+        exId,
+        sets: appData.settings.defaultSets || 3,
+        reps: '12 تكرار',
+        rest: appData.settings.defaultRest || 45
+      });
+      saveState();
+      showToast(`✓ أضيف التمرين إلى: ${day.name}`);
+    }
+
+    function renderScheduleBuilder() {
+      const daysBar = document.getElementById('custom-days-bar');
+      daysBar.innerHTML = appData.scheduleDays.map((d, i) => `
+        <button onclick="selectScheduleDay(${i})" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-black transition ${i === uiState.activeDayIndex ? 'bg-accent text-slate-950' : 'elevated-bg muted-text'}">
+          ${d.name}
+        </button>
+      `).join('');
+
+      const activeDay = appData.scheduleDays[uiState.activeDayIndex] || appData.scheduleDays[0];
+      document.getElementById('active-day-title').textContent = activeDay.name;
+      document.getElementById('active-day-meta').textContent = `${activeDay.items.length} تمارين • اضبط الجولات والتكرارات والراحة بحرية`;
+
+      const allEx = getAllExercises();
+      const editor = document.getElementById('day-exercises-editor');
+      if (activeDay.items.length === 0) {
+        editor.innerHTML = `<div class="elevated-bg rounded-2xl p-5 text-center text-xs muted-text">لا توجد تمارين في هذا اليوم بعد. أضف تمارينك المفضلة من المكتبة!</div>`;
+        return;
+      }
+
+      editor.innerHTML = activeDay.items.map((item, idx) => {
+        const ex = allEx.find(e => e.id === item.exId);
+        if (!ex) return '';
+        return `
+          <div class="elevated-bg rounded-2xl p-3 border border-slate-700/40 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-6 h-6 rounded-lg bg-accent text-slate-950 font-black text-xs flex items-center justify-center shrink-0">${idx + 1}</span>
+                <h5 class="text-xs font-black truncate">${ex.ar}</h5>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button onclick="moveDayItem(${idx}, -1)" class="w-7 h-7 rounded-lg card-bg text-xs font-black" title="تحريك للأعلى">↑</button>
+                <button onclick="moveDayItem(${idx}, 1)" class="w-7 h-7 rounded-lg card-bg text-xs font-black" title="تحريك للأسفل">↓</button>
+                <button onclick="removeDayItem(${idx})" class="w-7 h-7 rounded-lg bg-hotCoral/20 text-hotCoral text-xs font-black" title="حذف">✕</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-1.5 text-[11px]">
+              <div>
+                <span class="muted-text block text-[10px]">الجولات</span>
+                <input type="number" min="1" max="12" value="${item.sets}" onchange="updateDayItemField(${idx}, 'sets', this.value)"
+                  class="w-full card-bg rounded-lg px-2 py-1 font-black text-center border border-slate-700/40" />
+              </div>
+              <div>
+                <span class="muted-text block text-[10px]">التكرار / المدة</span>
+                <input type="text" value="${item.reps}" onchange="updateDayItemField(${idx}, 'reps', this.value)"
+                  class="w-full card-bg rounded-lg px-2 py-1 font-black text-center border border-slate-700/40" />
+              </div>
+              <div>
+                <span class="muted-text block text-[10px]">الراحة (ثانية)</span>
+                <input type="number" min="10" max="300" step="5" value="${item.rest}" onchange="updateDayItemField(${idx}, 'rest', this.value)"
+                  class="w-full card-bg rounded-lg px-2 py-1 font-black text-center border border-slate-700/40" />
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // وضع التدريب الحي
+    function startDayWorkout() {
+      uiState.liveExIndex = 0;
+      uiState.liveSetNum = 1;
+      uiState.liveSetsCompleted = 0;
+      uiState.liveCalories = 0;
+      document.getElementById('live-finish-box').classList.add('hidden');
+      setScheduleMode('live');
+    }
+
+    function resetLiveSession() {
+      document.getElementById('live-finish-box').classList.add('hidden');
+      setScheduleMode('builder');
+    }
+
+    function renderLiveWorkout() {
+      const day = appData.scheduleDays[uiState.activeDayIndex] || appData.scheduleDays[0];
+      const emptyBox = document.getElementById('live-empty-box');
+      const activeBox = document.getElementById('live-active-box');
+      const finishBox = document.getElementById('live-finish-box');
+
+      if (!finishBox.classList.contains('hidden')) {
+        activeBox.classList.add('hidden');
+        return;
+      }
+
+      if (!day || day.items.length === 0) {
+        emptyBox.classList.remove('hidden');
+        activeBox.classList.add('hidden');
+        return;
+      }
+
+      emptyBox.classList.add('hidden');
+      activeBox.classList.remove('hidden');
+
+      if (uiState.liveExIndex >= day.items.length) uiState.liveExIndex = 0;
+      const item = day.items[uiState.liveExIndex];
+      const ex = getAllExercises().find(e => e.id === item.exId) || BASE_EXERCISES[0];
+
+      document.getElementById('live-step-label').textContent = `التمرين ${uiState.liveExIndex + 1} من ${day.items.length}`;
+      document.getElementById('live-kcal-label').textContent = `🔥 ${uiState.liveCalories} سعرة`;
+      document.getElementById('live-sets-done-label').textContent = `${uiState.liveSetsCompleted} جولات`;
+      document.getElementById('live-progress-bar').style.width = `${Math.round(((uiState.liveExIndex + 1) / day.items.length) * 100)}%`;
+
+      document.getElementById('live-ex-cat').textContent = ex.catAr;
+      document.getElementById('live-ex-title').textContent = ex.ar;
+      document.getElementById('live-ex-muscle').textContent = `العضلة الأساسية: ${ex.primaryText}`;
+      document.getElementById('live-set-counter').textContent = `${uiState.liveSetNum} / ${item.sets}`;
+      document.getElementById('live-reps-val').textContent = item.reps;
+      document.getElementById('live-rest-val').textContent = `${item.rest} ثانية`;
+      document.getElementById('live-svg-box').innerHTML = buildArabicPoseSVG(ex.poseType, false);
+    }
+
+    function completeLiveSet() {
+      const day = appData.scheduleDays[uiState.activeDayIndex] || appData.scheduleDays[0];
+      const item = day.items[uiState.liveExIndex];
+      uiState.liveSetsCompleted += 1;
+      uiState.liveCalories += 14;
+      playAlertFeedback('step');
+      grantXP(20);
+
+      if (uiState.liveSetNum < item.sets) {
+        uiState.liveSetNum += 1;
+        showToast(`عاش! استرح ${item.rest} ثانية (+20 نقطة خبرة)`);
+        setRestTimerDuration(item.rest);
+        toggleRestTimer(true);
+      } else {
+        uiState.liveSetNum = 1;
+        if (uiState.liveExIndex < day.items.length - 1) {
+          uiState.liveExIndex += 1;
+          showToast('🔥 أنهيت التمرين! استعد للتمرين التالي');
+          setRestTimerDuration(item.rest);
+          toggleRestTimer(true);
+        } else {
+          clearInterval(uiState.restTimerId);
+          uiState.restRunning = false;
+          playAlertFeedback('done');
+          grantXP(120);
+          document.getElementById('live-calories-summary').textContent = `السعرات الحرارية التقديرية المحروقة: ${uiState.liveCalories} سعرة حرارية`;
+          document.getElementById('live-active-box').classList.add('hidden');
+          document.getElementById('live-finish-box').classList.remove('hidden');
+          return;
+        }
+      }
+      renderLiveWorkout();
+    }
+
+    function moveLiveExercise(dir) {
+      const day = appData.scheduleDays[uiState.activeDayIndex] || appData.scheduleDays[0];
+      if (!day || day.items.length === 0) return;
+      uiState.liveExIndex = (uiState.liveExIndex + dir + day.items.length) % day.items.length;
+      uiState.liveSetNum = 1;
+      renderLiveWorkout();
+    }
+
+    function setRestTimerDuration(sec) {
+      clearInterval(uiState.restTimerId);
+      uiState.restRunning = false;
+      uiState.restRemaining = sec;
+      updateRestTimerUI();
+    }
+
+    function updateRestTimerUI() {
+      const m = String(Math.floor(uiState.restRemaining / 60)).padStart(2, '0');
+      const s = String(uiState.restRemaining % 60).padStart(2, '0');
+      document.getElementById('rest-timer-display').textContent = `${m}:${s}`;
+      document.getElementById('rest-toggle-btn').textContent = uiState.restRunning ? 'إيقاف' : 'تشغيل';
+      document.getElementById('rest-timer-state').textContent = uiState.restRunning ? 'جاري العد...' : 'جاهز';
+    }
+
+    function toggleRestTimer(forceStart = false) {
+      if (uiState.restRunning && !forceStart) {
+        clearInterval(uiState.restTimerId);
+        uiState.restRunning = false;
+        updateRestTimerUI();
+        return;
+      }
+      clearInterval(uiState.restTimerId);
+      if (uiState.restRemaining <= 0) uiState.restRemaining = appData.settings.defaultRest || 45;
+      uiState.restRunning = true;
+      updateRestTimerUI();
+
+      uiState.restTimerId = setInterval(() => {
+        uiState.restRemaining -= 1;
+        if (uiState.restRemaining <= 0) {
+          uiState.restRemaining = 0;
+          clearInterval(uiState.restTimerId);
+          uiState.restRunning = false;
+          playAlertFeedback('done');
+          showToast('⏰ انتهت الراحة! ابدأ الجولة التالية بقوة');
+        }
+        updateRestTimerUI();
+      }, 1000);
+    }
+
+    function resetRestTimer() {
+      setRestTimerDuration(appData.settings.defaultRest || 45);
+    }
+
+    // =========================================================
+    // التبويب 4: سجل الأوزان والقياسات الشخصية + الرسم البياني
+    // =========================================================
+    function setChartMetric(metric) {
+      uiState.chartMetric = metric;
+      document.getElementById('chart-metric-weight').className = metric === 'weight'
+        ? 'px-2.5 py-1 rounded-xl text-[11px] font-black bg-accent text-slate-950'
+        : 'px-2.5 py-1 rounded-xl text-[11px] font-black elevated-bg muted-text';
+      document.getElementById('chart-metric-waist').className = metric === 'waist'
+        ? 'px-2.5 py-1 rounded-xl text-[11px] font-black bg-secondaryNeon text-slate-950'
+        : 'px-2.5 py-1 rounded-xl text-[11px] font-black elevated-bg muted-text';
+      renderMeasurementsChart();
+    }
+
+    function saveMeasurementRecord() {
+      const weight = parseFloat(document.getElementById('inp-weight').value);
+      if (!weight || weight < 25 || weight > 300) {
+        showToast('يرجى إدخال الوزن الصحيح بالكيلوغرام');
+        return;
+      }
+      const record = {
+        id: 'm-' + Date.now(),
+        date: new Date().toISOString().slice(0, 10),
+        weight: weight,
+        bodyfat: parseFloat(document.getElementById('inp-bodyfat').value) || null,
+        chest: parseFloat(document.getElementById('inp-chest').value) || null,
+        waist: parseFloat(document.getElementById('inp-waist').value) || null,
+        arm: parseFloat(document.getElementById('inp-arm').value) || null,
+        thigh: parseFloat(document.getElementById('inp-thigh').value) || null,
+        note: document.getElementById('inp-note').value.trim()
+      };
+
+      appData.measurements.push(record);
+      saveState();
+
+      ['inp-weight', 'inp-bodyfat', 'inp-chest', 'inp-waist', 'inp-arm', 'inp-thigh', 'inp-note'].forEach(id => {
+        document.getElementById(id).value = '';
+      });
+
+      renderMeasurementsTab();
+      grantXP(30, '📏 تم تسجيل قياساتك الشخصية بنجاح');
+    }
+
+    function deleteMeasurementRecord(id) {
+      appData.measurements = appData.measurements.filter(m => m.id !== id);
+      saveState();
+      renderMeasurementsTab();
+      showToast('تم حذف القراءة من السجل');
+    }
+
+    function renderMeasurementsChart() {
+      const box = document.getElementById('measurements-chart-box');
+      const data = appData.measurements.filter(m => uiState.chartMetric === 'weight' ? m.weight : m.waist);
+
+      if (data.length < 2) {
+        box.innerHTML = `<p class="text-xs muted-text text-center">سجّل قراءتين على الأقل لعرض الرسم البياني لتطور القياسات.</p>`;
+        return;
+      }
+
+      const values = data.map(d => uiState.chartMetric === 'weight' ? d.weight : d.waist);
+      const minV = Math.min(...values) - 1;
+      const maxV = Math.max(...values) + 1;
+      const range = Math.max(1, maxV - minV);
+      const strokeColor = uiState.chartMetric === 'weight' ? (appData.settings.accent || '#CCFF00') : '#00F5D4';
+
+      const w = 320;
+      const h = 100;
+      const padX = 22;
+      const padY = 18;
+
+      const points = data.map((d, i) => {
+        const val = uiState.chartMetric === 'weight' ? d.weight : d.waist;
+        const x = padX + (i * (w - padX * 2)) / (data.length - 1);
+        const y = h - padY - ((val - minV) / range) * (h - padY * 2);
+        return { x, y, val, date: d.date.slice(5) };
+      });
+
+      const polylinePts = points.map(p => `${p.x},${p.y}`).join(' ');
+      const circles = points.map(p => `
+        <circle cx="${p.x}" cy="${p.y}" r="4.5" fill="${strokeColor}" stroke="#080B12" stroke-width="1.5"/>
+        <text x="${p.x}" y="${p.y - 8}" fill="#F8FAFC" font-size="9" font-weight="bold" text-anchor="middle">${p.val}</text>
+        <text x="${p.x}" y="${h - 3}" fill="#94A3B8" font-size="8" text-anchor="middle">${p.date}</text>
+      `).join('');
+
+      box.innerHTML = `
+        <svg class="w-full h-full" viewBox="0 0 ${w} ${h}" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polyline points="${polylinePts}" fill="none" stroke="${strokeColor}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          ${circles}
+        </svg>
+      `;
+    }
+
+    function renderMeasurementsTab() {
+      const list = appData.measurements;
+      if (list.length > 0) {
+        const first = list[0].weight;
+        const last = list[list.length - 1].weight;
+        const diff = (last - first).toFixed(1);
+        const heightM = (appData.settings.height || 175) / 100;
+        const bmi = (last / (heightM * heightM)).toFixed(1);
+
+        let bmiLabel = 'وزن مثالي';
+        if (bmi < 18.5) bmiLabel = 'نحافة';
+        else if (bmi >= 25 && bmi < 30) bmiLabel = 'زيادة وزن';
+        else if (bmi >= 30) bmiLabel = 'سمنة';
+
+        document.getElementById('stat-current-weight').textContent = `${last} كغم`;
+        document.getElementById('stat-weight-change').textContent = `${diff > 0 ? '+' : ''}${diff} كغم`;
+        document.getElementById('stat-bmi-val').textContent = bmi;
+        document.getElementById('stat-bmi-label').textContent = bmiLabel;
+      }
+
+      renderMeasurementsChart();
+
+      const historyEl = document.getElementById('measurements-history-list');
+      if (list.length === 0) {
+        historyEl.innerHTML = `<div class="card-bg rounded-2xl p-5 text-center text-xs muted-text border">لا توجد قياسات مسجلة بعد.</div>`;
+        return;
+      }
+
+      historyEl.innerHTML = [...list].reverse().map(m => `
+        <div class="card-bg rounded-2xl p-3.5 border space-y-2 shadow-sm">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-black px-2.5 py-0.5 rounded-lg bg-accentSoft text-accent">${m.date}</span>
+              <span class="text-sm font-black">${m.weight} كغم</span>
+              ${m.bodyfat ? `<span class="text-[11px] font-bold text-secondaryNeon">• دهون ${m.bodyfat}%</span>` : ''}
+            </div>
+            <button onclick="deleteMeasurementRecord('${m.id}')" class="w-7 h-7 rounded-lg bg-hotCoral/15 text-hotCoral text-xs font-black">✕</button>
+          </div>
+
+          <div class="grid grid-cols-4 gap-1.5 text-center text-[10px]">
+            <div class="elevated-bg rounded-xl py-1.5">
+              <span class="muted-text block">الصدر</span>
+              <span class="font-black">${m.chest ? m.chest + ' سم' : '—'}</span>
+            </div>
+            <div class="elevated-bg rounded-xl py-1.5">
+              <span class="muted-text block">الخصر</span>
+              <span class="font-black">${m.waist ? m.waist + ' سم' : '—'}</span>
+            </div>
+            <div class="elevated-bg rounded-xl py-1.5">
+              <span class="muted-text block">الذراع</span>
+              <span class="font-black">${m.arm ? m.arm + ' سم' : '—'}</span>
+            </div>
+            <div class="elevated-bg rounded-xl py-1.5">
+              <span class="muted-text block">الفخذ</span>
+              <span class="font-black">${m.thigh ? m.thigh + ' سم' : '—'}</span>
+            </div>
+          </div>
+          ${m.note ? `<p class="text-[11px] muted-text">📝 ${m.note}</p>` : ''}
+        </div>
+      `).join('');
+    }
+
+    // =========================================================
+    // التبويب 5: الإعدادات والأوسمة الشبابية
+    // =========================================================
+    function setThemeMode(mode) {
+      appData.settings.theme = mode;
+      applyThemeAndColors();
+      saveState();
+      renderSettingsTab();
+    }
+
+    function setAccentColor(hex) {
+      appData.settings.accent = hex;
+      applyThemeAndColors();
+      saveState();
+      showToast('🎨 تم تحديث اللون الرياضي للتطبيق');
+    }
+
+    function saveAllSettings() {
+      appData.settings.name = document.getElementById('set-name').value.trim() || 'بطل الكاليستنكس';
+      appData.settings.age = parseInt(document.getElementById('set-age').value, 10) || 21;
+      appData.settings.height = parseInt(document.getElementById('set-height').value, 10) || 175;
+      appData.settings.goal = document.getElementById('set-goal').value;
+      appData.settings.waterGoal = parseInt(document.getElementById('set-water-goal').value, 10) || 8;
+      appData.settings.defaultRest = parseInt(document.getElementById('set-default-rest').value, 10) || 45;
+      appData.settings.defaultSets = parseInt(document.getElementById('set-default-sets').value, 10) || 3;
+      appData.settings.soundEnabled = document.getElementById('set-sound-enabled').checked;
+      appData.settings.vibrateEnabled = document.getElementById('set-vibrate-enabled').checked;
+
+      saveState();
+      showToast('✓ تم حفظ كافة الإعدادات وتطبيقها بنجاح');
+    }
+
+    function exportBackupText() {
+      const area = document.getElementById('backup-export-area');
+      area.classList.remove('hidden');
+      area.value = JSON.stringify(appData);
+      area.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      showToast('📋 تم نسخ بياناتك الاحتياطية إلى الحافظة');
+    }
+
+    function resetAllFactoryData() {
+      try { localStorage.removeItem('adalati_hassan_v3'); } catch (e) {}
+      location.reload();
+    }
+
+    function renderSettingsTab() {
+      const s = appData.settings;
+      document.getElementById('set-name').value = s.name;
+      document.getElementById('set-age').value = s.age;
+      document.getElementById('set-height').value = s.height;
+      document.getElementById('set-goal').value = s.goal;
+      document.getElementById('set-water-goal').value = s.waterGoal;
+      document.getElementById('set-default-rest').value = s.defaultRest;
+      document.getElementById('set-default-sets').value = s.defaultSets;
+      document.getElementById('set-sound-enabled').checked = s.soundEnabled;
+      document.getElementById('set-vibrate-enabled').checked = s.vibrateEnabled;
+
+      document.getElementById('theme-dark-btn').className = s.theme === 'dark'
+        ? 'px-3 py-1.5 rounded-xl bg-accent text-slate-950'
+        : 'px-3 py-1.5 rounded-xl card-bg muted-text';
+      document.getElementById('theme-light-btn').className = s.theme === 'light'
+        ? 'px-3 py-1.5 rounded-xl bg-accent text-slate-950'
+        : 'px-3 py-1.5 rounded-xl card-bg muted-text';
+
+      // الأوسمة الشبابية
+      const badges = [
+        { icon: '🔥', title: 'شعلة البداية', desc: 'الالتزام بالتمرين 5 أيام', unlocked: appData.streak >= 5 },
+        { icon: '⚡', title: 'صائد النقاط', desc: 'جمع 300 نقطة خبرة أو أكثر', unlocked: appData.xp >= 300 },
+        { icon: '💧', title: 'بطل الترطيب', desc: 'تحقيق هدف شرب الماء اليومي', unlocked: appData.waterCount >= s.waterGoal },
+        { icon: '📏', title: 'دقة المتابعة', desc: 'تسجيل 3 قياسات للجسم', unlocked: appData.measurements.length >= 3 },
+        { icon: '🦁', title: 'وحش التحديات', desc: 'إتمام تحدي اليوم السريع', unlocked: appData.challengeDone },
+        { icon: '🛠️', title: 'مدرب محترف', desc: 'إضافة تمرين مخصص للمكتبة', unlocked: appData.customExercises.length >= 1 }
+      ];
+
+      const unlockedCount = badges.filter(b => b.unlocked).length;
+      document.getElementById('badges-unlocked-count').textContent = `${unlockedCount} / ${badges.length} مفتوحة`;
+
+      document.getElementById('badges-grid').innerHTML = badges.map(b => `
+        <div class="rounded-2xl p-3 border transition ${b.unlocked ? 'elevated-bg border-accent/50' : 'opacity-45 elevated-bg border-slate-700/40'}">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">${b.icon}</span>
+            <h4 class="text-xs font-black">${b.title}</h4>
+          </div>
+          <p class="text-[10px] muted-text mt-1">${b.desc}</p>
+          <span class="inline-block mt-1.5 text-[9px] font-black px-2 py-0.5 rounded-md ${b.unlocked ? 'bg-accent text-slate-950' : 'card-bg muted-text'}">
+            ${b.unlocked ? 'مفتوح ✓' : 'مقفل 🔒'}
+          </span>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================
+    // نافذة تفاصيل التمرين السفلية
+    // =========================================================
+    function openExerciseModal(exId) {
+      const ex = getAllExercises().find(e => e.id === exId);
+      if (!ex) return;
+
+      document.getElementById('modal-category').textContent = ex.catAr;
+      document.getElementById('modal-difficulty').textContent = ex.difficulty;
+      document.getElementById('modal-title').textContent = `${ex.num}. ${ex.ar}`;
+      document.getElementById('modal-primary-text').textContent = ex.primaryText;
+      document.getElementById('modal-secondary-text').textContent = ex.secondaryText;
+      document.getElementById('modal-tips').textContent = ex.tips;
+
+      const warnBox = document.getElementById('modal-warning-box');
+      if (ex.warning) {
+        warnBox.classList.remove('hidden');
+        document.getElementById('modal-warning-text').textContent = ex.warning;
+      } else {
+        warnBox.classList.add('hidden');
+      }
+
+      document.getElementById('modal-diagram-container').innerHTML = `
+        ${buildArabicPoseSVG(ex.poseType, false)}
+        <span class="text-[11px] text-slate-300 mt-1">توضيح حركة البداية والانقباض الكامل</span>
+      `;
+
+      const daySelect = document.getElementById('modal-target-day-select');
+      daySelect.innerHTML = appData.scheduleDays.map((d, i) => `<option value="${i}">${d.name}</option>`).join('');
+
+      document.getElementById('modal-add-btn').onclick = () => {
+        const targetIdx = parseInt(daySelect.value, 10) || 0;
+        uiState.activeDayIndex = targetIdx;
+        quickAddToActiveDay(ex.id);
+        closeExerciseModal();
+      };
+
+      document.getElementById('exercise-modal').classList.remove('hidden');
+    }
+
+    function closeExerciseModal() {
+      document.getElementById('exercise-modal').classList.add('hidden');
+    }
+
+    // تشغيل التطبيق عند التحميل
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderMusclesTab();
+      renderLibrary();
+      updateRestTimerUI();
+    });
+  </script>
+</body>
+</html>
